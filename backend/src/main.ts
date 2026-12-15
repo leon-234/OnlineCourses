@@ -8,7 +8,7 @@ async function bootstrap() {
   app.enableCors({
     origin: [
       'http://localhost:4200',
-      'https://ваш-сайт.netlify.app', // замените после деплоя
+      'https://onlinecourses-68qx.netlify.app/', // замените после деплоя
     ],
     credentials: true,
   });
