@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.courseplatform.example.com',
+  apiUrl: 'https://onlinecourses-o41u.onrender.com',
 };
