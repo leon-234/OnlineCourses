@@ -41,6 +41,21 @@ export class AuthService {
     }
   }
 
+  async refreshCurrentUser(): Promise<void> {
+    const current = this.currentUserSignal();
+    if (!current) return;
+
+    try {
+      const updated = await firstValueFrom(
+        this.http.get<User>(`${this.apiUrl}/users/${current.id}`)
+      );
+      this.currentUserSignal.set(updated);
+      localStorage.setItem('currentUser', JSON.stringify(updated));
+    } catch (error) {
+      console.error('Failed to refresh current user:', error);
+    }
+  }
+
   async login(credentials: UserCredentials): Promise<boolean> {
     this.isLoadingSignal.set(true);
     try {

@@ -42,6 +42,30 @@ export class UsersService {
     return response.json();
   }
 
+  async update(id: string, patch: any): Promise<any> {
+    const response = await fetch(`${this.jsonServerUrl}/users/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    });
+
+    if (!response.ok) {
+      throw new NotFoundException(`User with ID ${id} not found`);
+    }
+
+    return response.json();
+  }
+
+  async remove(id: string): Promise<void> {
+    const response = await fetch(`${this.jsonServerUrl}/users/${id}`, {
+      method: 'DELETE',
+    });
+
+    if (!response.ok) {
+      throw new NotFoundException(`User with ID ${id} not found`);
+    }
+  }
+
   async getEnrollments(userId: string): Promise<any[]> {
     const response = await fetch(`${this.jsonServerUrl}/enrollments?userId=${userId}`);
     return response.json();

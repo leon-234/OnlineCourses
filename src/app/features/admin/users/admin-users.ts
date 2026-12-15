@@ -30,9 +30,33 @@ export class AdminUsers {
     this.roleFilter.set(value);
   }
 
-  async onRoleChange(user: User, event: Event): Promise<void> {
-    const newRole = (event.target as HTMLSelectElement).value as UserRole;
-    await this.userService.changeRole(user.id, newRole);
+  async onRoleChange(userId: string, newRole: string): Promise<void> {
+    const user = this.userService.getUserById(userId);
+    if (!user) return;
+
+    // Преобразуем строку в UserRole
+    const role = newRole as UserRole;
+
+    const confirmMsg = `Изменить роль пользователя "${user.name}" на "${this.roleLabel(role)}"?`;
+    if (!confirm(confirmMsg)) return;
+
+    await this.userService.changeRole(userId, role);
+
+    // Если меняли роль себе — предложить перезайти
+    const currentUserId = this.authService.currentUser()?.id;
+    if (currentUserId === userId) {
+      alert('Ваша роль изменена. Пожалуйста, перезайдите в систему.');
+      this.authService.logout();
+    }
+  }
+
+  private roleLabel(role: UserRole): string {
+    const labels: Record<UserRole, string> = {
+      student: 'Студент',
+      instructor: 'Преподаватель',
+      admin: 'Администратор',
+    };
+    return labels[role] ?? role;
   }
 
   async deleteUser(user: User): Promise<void> {

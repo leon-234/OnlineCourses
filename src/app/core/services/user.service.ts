@@ -3,10 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { User, UserRole } from '../../shared/models';
 import { environment } from '../../../environments/environment';
+import { AuthService } from './auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private readonly http = inject(HttpClient);
+  private readonly authService = inject(AuthService);
   private readonly apiUrl = environment.apiUrl;
 
   private usersSignal = signal<User[]>([]);
@@ -50,17 +52,26 @@ export class UserService {
       await firstValueFrom(
         this.http.patch(`${this.apiUrl}/users/${userId}`, { role: newRole })
       );
+
+      // Обновляем локальный список пользователей
       this.usersSignal.update((list) =>
         list.map((u) =>
           u.id === userId ? { ...u, role: newRole, updatedAt: new Date() } : u
         )
       );
+
+      // ✅ НОВОЕ: если меняется роль текущего пользователя — обновляем его сессию
+      const currentUserId = this.authService.currentUser()?.id;
+      if (currentUserId === userId) {
+        await this.authService.refreshCurrentUser();
+      }
     } catch (error) {
       console.error('Error changing role:', error);
     } finally {
       this.isLoadingSignal.set(false);
     }
   }
+
 
   async deleteUser(userId: string): Promise<boolean> {
     this.isLoadingSignal.set(true);
