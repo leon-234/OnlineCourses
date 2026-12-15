@@ -6,12 +6,11 @@ async function bootstrap() {
 
   // CORS для Angular (порт 4200)
   app.enableCors({
-    origin: true,
+    origin: 'http://localhost:4200',
     credentials: true,
   });
 
-  const port = process.env.PORT || 3000;
   await app.listen(3000);
-  console.log(`🚀 NestJS running on port ${port}`);
+  console.log('🚀 NestJS running on http://localhost:3000');
 }
 bootstrap();
