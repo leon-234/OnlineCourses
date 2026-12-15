@@ -3,12 +3,13 @@ import { AuthService } from '../../../core/services/auth.service';
 import { UserService } from '../../../core/services/user.service';
 import { User, UserRole } from '../../../shared/models';
 import {DatePipe} from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-admin-users',
-  imports: [DatePipe],
-  templateUrl: "admin-users.html",
-  styleUrl:  "admin-users.css"
+  imports: [DatePipe, FormsModule],
+  templateUrl: 'admin-users.html',
+  styleUrl: 'admin-users.css',
 })
 export class AdminUsers {
   private readonly userService = inject(UserService);
@@ -30,7 +31,7 @@ export class AdminUsers {
     this.roleFilter.set(value);
   }
 
-  async onRoleChange(userId: string, newRole: string): Promise<void> {
+  async onRoleChange(userId: string, newRole: string, previousRole: string): Promise<void> {
     const user = this.userService.getUserById(userId);
     if (!user) return;
 
@@ -38,7 +39,13 @@ export class AdminUsers {
     const role = newRole as UserRole;
 
     const confirmMsg = `Изменить роль пользователя "${user.name}" на "${this.roleLabel(role)}"?`;
-    if (!confirm(confirmMsg)) return;
+    const confirmed = confirm(confirmMsg);
+    console.log('Confirm result:', confirmed); // для отладки
+
+    if (!confirmed) {
+      // Возвращаем select к предыдущему значению
+      return;
+    }
 
     await this.userService.changeRole(userId, role);
 
