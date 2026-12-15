@@ -195,7 +195,7 @@
       "instructorId": "user-4",
       "categoryId": "cat-3",
       "level": "beginner",
-      "status": "draft",
+      "status": "published",
       "price": 5990,
       "currency": "RUB",
       "duration": 3000,
@@ -210,7 +210,7 @@
         "pandas"
       ],
       "createdAt": "2025-02-15T00:00:00.000Z",
-      "updatedAt": "2026-12-14T18:12:46.351Z"
+      "updatedAt": "2026-12-15T12:53:39.279Z"
     },
     {
       "id": "course-4",
@@ -1300,15 +1300,6 @@
       "totalLessons": 42,
       "percentage": 5,
       "lastLessonId": "les-2-1-2"
-    },
-    {
-      "id": "enr-1797271936318",
-      "userId": "user-1797111486685",
-      "courseId": "course-3",
-      "enrolledAt": "2026-12-14T18:12:16.310Z",
-      "completedLessons": 0,
-      "totalLessons": 60,
-      "percentage": 0
     }
   ],
   "reviews": []

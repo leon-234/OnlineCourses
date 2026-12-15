@@ -6,7 +6,8 @@
     "start": "nest start",
     "start:dev": "nest start --watch",
     "json": "json-server --watch db.json --port 3001",
-    "dev": "concurrently \"npm run start:dev\" \"npm run json\""
+    "dev": "concurrently \"npm run start:dev\" \"npm run json\"",
+    "start:prod": "node dist/main.js"
   },
   "dependencies": {
     "@nestjs/common": "^10.0.0",
