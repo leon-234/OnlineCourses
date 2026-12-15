@@ -1,0 +1,1315 @@
+{
+  "users": [
+    {
+      "id": "user-2",
+      "email": "anna.smirnova@courses.com",
+      "password": "anna2024",
+      "name": "Анна Смирнова",
+      "avatar": "https://i.pravatar.cc/150?u=instructor",
+      "role": "instructor",
+      "bio": "Senior Frontend Developer с 10-летним опытом",
+      "createdAt": "2024-06-10T00:00:00.000Z",
+      "updatedAt": "2025-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "user-3",
+      "email": "admin@example.com",
+      "password": "admin123",
+      "name": "Администратор",
+      "avatar": "https://i.pravatar.cc/150?u=admin",
+      "role": "admin",
+      "bio": "Администратор платформы",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2025-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "user-4",
+      "email": "dmitry.kozlov@courses.com",
+      "password": "dmitry2024",
+      "name": "Дмитрий Козлов",
+      "avatar": "https://i.pravatar.cc/150?u=dmitry",
+      "role": "instructor",
+      "bio": "Backend-разработчик, эксперт по Python и Go",
+      "createdAt": "2024-09-20T00:00:00.000Z",
+      "updatedAt": "2025-11-15T00:00:00.000Z"
+    },
+    {
+      "name": "Иван Петров",
+      "email": "student@example.com",
+      "password": "88005553535",
+      "role": "student",
+      "id": "user-1797111486685",
+      "avatar": "https://i.pravatar.cc/150?u=student@example.com",
+      "createdAt": "2026-12-12T21:38:06.685Z",
+      "updatedAt": "2026-12-12T21:38:06.685Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Веб-разработка",
+      "slug": "web-development",
+      "icon": "🌐",
+      "description": "Фронтенд, бэкенд и всё для создания современных веб-приложений"
+    },
+    {
+      "id": "cat-2",
+      "name": "Мобильная разработка",
+      "slug": "mobile",
+      "icon": "📱",
+      "description": "iOS, Android и кроссплатформенные решения"
+    },
+    {
+      "id": "cat-3",
+      "name": "Data Science",
+      "slug": "data-science",
+      "icon": "📊",
+      "description": "Анализ данных, машинное обучение, AI"
+    },
+    {
+      "id": "cat-4",
+      "name": "Дизайн",
+      "slug": "design",
+      "icon": "🎨",
+      "description": "UI/UX, графический дизайн, прототипирование"
+    },
+    {
+      "id": "cat-5",
+      "name": "Бизнес",
+      "slug": "business",
+      "icon": "💼",
+      "description": "Маркетинг, менеджмент, предпринимательство"
+    },
+    {
+      "id": "cat-6",
+      "name": "DevOps",
+      "slug": "devops",
+      "icon": "⚙️",
+      "description": "CI/CD, облачные технологии, инфраструктура"
+    },
+    {
+      "id": "cat-7",
+      "name": "Кибербезопасность",
+      "slug": "cybersecurity",
+      "icon": "🔒",
+      "description": "Защита данных, пентестинг, безопасность сетей"
+    },
+    {
+      "id": "cat-8",
+      "name": "GameDev",
+      "slug": "gamedev",
+      "icon": "🎮",
+      "description": "Разработка игр, Unity, Unreal Engine"
+    },
+    {
+      "id": "cat-9",
+      "name": "Языки программирования",
+      "slug": "programming-languages",
+      "icon": "💻",
+      "description": "Изучение языков: Python, Java, C++, Go и других"
+    },
+    {
+      "name": "Искусственный интеллект",
+      "slug": "ai",
+      "icon": "🤖",
+      "description": "Нейросети, машинное обучение, LLM",
+      "id": "cat-1797260439435"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-1",
+      "title": "Angular с нуля до продвинутого уровня",
+      "description": "Полный курс по Angular: от основ TypeScript до продвинутых паттернов. 6 модулей, 48 уроков, практические задания и финальный проект.",
+      "shortDescription": "Освойте Angular и создавайте современные веб-приложения",
+      "thumbnail": "https://avatars.mds.yandex.net/i?id=c49cd093c959a592fd33b4f9a737bab306d70bd1-5221486-images-thumbs&n=13",
+      "instructorId": "user-2",
+      "categoryId": "cat-1",
+      "level": "intermediate",
+      "status": "published",
+      "price": 4990,
+      "currency": "RUB",
+      "duration": 2400,
+      "lessonsCount": 48,
+      "studentsCount": 1250,
+      "rating": 4.8,
+      "reviewsCount": 342,
+      "tags": [
+        "angular",
+        "typescript",
+        "rxjs",
+        "frontend"
+      ],
+      "createdAt": "2025-03-10T00:00:00.000Z",
+      "updatedAt": "2026-12-14T17:33:57.153Z"
+    },
+    {
+      "id": "course-2",
+      "title": "React: современный подход 2026",
+      "description": "Изучите React 19 с хуками, Server Components, Suspense.",
+      "shortDescription": "React 19 и современные паттерны разработки",
+      "thumbnail": "https://web-creator.ru/technologies/react.png",
+      "instructorId": "user-2",
+      "categoryId": "cat-1",
+      "level": "intermediate",
+      "status": "published",
+      "price": 4490,
+      "currency": "RUB",
+      "duration": 2100,
+      "lessonsCount": 42,
+      "studentsCount": 980,
+      "rating": 4.7,
+      "reviewsCount": 256,
+      "tags": [
+        "react",
+        "javascript",
+        "frontend",
+        "hooks"
+      ],
+      "createdAt": "2025-05-20T00:00:00.000Z",
+      "updatedAt": "2026-12-14T18:02:28.832Z",
+      "instructor": {
+        "id": "user-2",
+        "email": "instructor@example.com",
+        "name": "Анна Смирнова",
+        "avatar": "https://i.pravatar.cc/150?u=instructor",
+        "role": "instructor",
+        "bio": "Senior Frontend Developer с 10-летним опытом",
+        "createdAt": "2024-06-10T00:00:00.000Z",
+        "updatedAt": "2025-11-20T00:00:00.000Z"
+      },
+      "category": {
+        "id": "cat-1",
+        "name": "Веб-разработка",
+        "slug": "web-development",
+        "icon": "🌐",
+        "description": "Фронтенд, бэкенд и всё для создания современных веб-приложений"
+      }
+    },
+    {
+      "id": "course-3",
+      "title": "Python для Data Science",
+      "description": "Полный курс по анализу данных: Python, Pandas, NumPy, Scikit-learn.",
+      "shortDescription": "Анализ данных и машинное обучение на Python",
+      "thumbnail": "https://wp.logos-download.com/wp-content/uploads/2016/10/Python_logo_icon.png",
+      "instructorId": "user-4",
+      "categoryId": "cat-3",
+      "level": "beginner",
+      "status": "draft",
+      "price": 5990,
+      "currency": "RUB",
+      "duration": 3000,
+      "lessonsCount": 60,
+      "studentsCount": 2100,
+      "rating": 4.9,
+      "reviewsCount": 520,
+      "tags": [
+        "python",
+        "data-science",
+        "machine-learning",
+        "pandas"
+      ],
+      "createdAt": "2025-02-15T00:00:00.000Z",
+      "updatedAt": "2026-12-14T18:12:46.351Z"
+    },
+    {
+      "id": "course-4",
+      "title": "Flutter: кроссплатформенная разработка",
+      "description": "Создавайте приложения для iOS и Android на Flutter и Dart.",
+      "shortDescription": "Мобильная разработка на Flutter",
+      "thumbnail": "https://cdn.mos.cms.futurecdn.net/WKs5S36QtRjM5ESezVRZ3d-1630-80.jpg",
+      "instructorId": "user-4",
+      "categoryId": "cat-2",
+      "level": "beginner",
+      "status": "published",
+      "price": 3990,
+      "currency": "RUB",
+      "duration": 1800,
+      "lessonsCount": 36,
+      "studentsCount": 750,
+      "rating": 4.6,
+      "reviewsCount": 180,
+      "tags": [
+        "flutter",
+        "dart",
+        "mobile",
+        "ios",
+        "android"
+      ],
+      "createdAt": "2025-06-05T00:00:00.000Z",
+      "updatedAt": "2026-12-14T17:41:42.681Z"
+    },
+    {
+      "id": "course-6",
+      "title": "Node.js и Express: бэкенд с нуля",
+      "description": "Создание REST API, работа с базами данных, аутентификация.",
+      "shortDescription": "Бэкенд-разработка на Node.js",
+      "thumbnail": "https://codelab.pro/wp-content/uploads/2023/07/eqxpk2is.png",
+      "instructorId": "user-4",
+      "categoryId": "cat-1",
+      "level": "beginner",
+      "status": "published",
+      "price": 4290,
+      "currency": "RUB",
+      "duration": 2000,
+      "lessonsCount": 40,
+      "studentsCount": 1100,
+      "rating": 4.7,
+      "reviewsCount": 290,
+      "tags": [
+        "nodejs",
+        "express",
+        "backend",
+        "api",
+        "rest"
+      ],
+      "createdAt": "2025-07-20T00:00:00.000Z",
+      "updatedAt": "2026-12-14T17:42:19.336Z"
+    },
+    {
+      "id": "course-7",
+      "title": "Machine Learning на практике",
+      "description": "Глубокое погружение в ML: от регрессии до нейронных сетей.",
+      "shortDescription": "Практический курс по машинному обучению",
+      "thumbnail": "https://avatars.mds.yandex.net/i?id=c00b2b9bd883db20652b24d94dcc234e_l-9181220-images-thumbs&n=13",
+      "instructorId": "user-4",
+      "categoryId": "cat-3",
+      "level": "advanced",
+      "status": "published",
+      "price": 7990,
+      "currency": "RUB",
+      "duration": 3600,
+      "lessonsCount": 72,
+      "studentsCount": 650,
+      "rating": 4.9,
+      "reviewsCount": 145,
+      "tags": [
+        "machine-learning",
+        "ai",
+        "deep-learning",
+        "tensorflow"
+      ],
+      "createdAt": "2025-08-15T00:00:00.000Z",
+      "updatedAt": "2026-12-14T17:42:45.711Z"
+    },
+    {
+      "id": "course-8",
+      "title": "DevOps: Docker, Kubernetes, CI/CD",
+      "description": "Инфраструктура как код, контейнеризация, автоматизация деплоя.",
+      "shortDescription": "Современная DevOps-практика",
+      "thumbnail": "https://moodle.dotgov.md/pluginfile.php/1955/course/overviewfiles/DevOpsv2.jpg",
+      "instructorId": "user-4",
+      "categoryId": "cat-6",
+      "level": "intermediate",
+      "status": "published",
+      "price": 6490,
+      "currency": "RUB",
+      "duration": 2800,
+      "lessonsCount": 55,
+      "studentsCount": 480,
+      "rating": 4.6,
+      "reviewsCount": 98,
+      "tags": [
+        "devops",
+        "docker",
+        "kubernetes",
+        "ci-cd",
+        "cloud"
+      ],
+      "createdAt": "2025-09-10T00:00:00.000Z",
+      "updatedAt": "2026-12-14T17:43:20.082Z"
+    },
+    {
+      "id": "course-9",
+      "title": "Продвинутый TypeScript",
+      "description": "Глубокое понимание системы типов, дженерики, утилиты.",
+      "shortDescription": "Мастерство TypeScript для опытных разработчиков",
+      "thumbnail": "https://filearchive.cnews.ru/img/book/2022/08/09/typescript_logo_2020.png",
+      "instructorId": "user-2",
+      "categoryId": "cat-1",
+      "level": "advanced",
+      "status": "published",
+      "price": 5490,
+      "currency": "RUB",
+      "duration": 1200,
+      "lessonsCount": 25,
+      "studentsCount": 0,
+      "rating": 0,
+      "reviewsCount": 0,
+      "tags": [
+        "typescript",
+        "advanced",
+        "types",
+        "generics"
+      ],
+      "createdAt": "2025-11-20T00:00:00.000Z",
+      "updatedAt": "2026-12-15T09:56:27.644Z",
+      "instructor": {
+        "id": "user-2",
+        "email": "instructor@example.com",
+        "name": "Анна Смирнова",
+        "avatar": "https://i.pravatar.cc/150?u=instructor",
+        "role": "instructor",
+        "bio": "Senior Frontend Developer с 10-летним опытом",
+        "createdAt": "2024-06-10T00:00:00.000Z",
+        "updatedAt": "2025-11-20T00:00:00.000Z"
+      },
+      "category": {
+        "id": "cat-1",
+        "name": "Веб-разработка",
+        "slug": "web-development",
+        "icon": "🌐",
+        "description": "Фронтенд, бэкенд и всё для создания современных веб-приложений"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "mod-1-1",
+      "courseId": "course-1",
+      "title": "Введение в Angular",
+      "description": "Основы фреймворка и настройка окружения",
+      "order": 1,
+      "lessonsCount": 8,
+      "duration": 180
+    },
+    {
+      "id": "mod-1-2",
+      "courseId": "course-1",
+      "title": "Компоненты и шаблоны",
+      "description": "Создание компонентов, привязка данных, директивы",
+      "order": 2,
+      "lessonsCount": 8,
+      "duration": 320
+    },
+    {
+      "id": "mod-1-3",
+      "courseId": "course-1",
+      "title": "Сервисы и Dependency Injection",
+      "description": "Архитектура сервисов, HttpClient, интерсепторы",
+      "order": 3,
+      "lessonsCount": 8,
+      "duration": 360
+    },
+    {
+      "id": "mod-1-4",
+      "courseId": "course-1",
+      "title": "Роутинг и навигация",
+      "description": "Маршруты, Guards, Lazy Loading",
+      "order": 4,
+      "lessonsCount": 8,
+      "duration": 340
+    },
+    {
+      "id": "mod-1-5",
+      "courseId": "course-1",
+      "title": "Reactive Forms и RxJS",
+      "description": "Реактивные формы, Observable, операторы",
+      "order": 5,
+      "lessonsCount": 8,
+      "duration": 400
+    },
+    {
+      "id": "mod-1-6",
+      "courseId": "course-1",
+      "title": "Продвинутые темы Angular",
+      "description": "Signals, Standalone, SSR, оптимизация",
+      "order": 6,
+      "lessonsCount": 8,
+      "duration": 800
+    },
+    {
+      "id": "mod-2-1",
+      "courseId": "course-2",
+      "title": "Основы React",
+      "description": "JSX, компоненты, хуки",
+      "order": 1,
+      "lessonsCount": 7,
+      "duration": 280
+    },
+    {
+      "id": "mod-2-2",
+      "courseId": "course-2",
+      "title": "Продвинутые паттерны",
+      "description": "Context, Suspense, Server Components",
+      "order": 2,
+      "lessonsCount": 9,
+      "duration": 360
+    },
+    {
+      "id": "mod-3-1",
+      "courseId": "course-3",
+      "title": "Python basics",
+      "description": "Синтаксис, типы данных, функции",
+      "order": 1,
+      "lessonsCount": 8,
+      "duration": 320
+    },
+    {
+      "id": "mod-3-2",
+      "courseId": "course-3",
+      "title": "Pandas и NumPy",
+      "description": "Работа с данными",
+      "order": 2,
+      "lessonsCount": 10,
+      "duration": 400
+    },
+    {
+      "id": "mod-3-3",
+      "courseId": "course-3",
+      "title": "Визуализация данных",
+      "description": "Matplotlib, Seaborn, Plotly",
+      "order": 3,
+      "lessonsCount": 7,
+      "duration": 280
+    },
+    {
+      "id": "mod-4-1",
+      "courseId": "course-4",
+      "title": "Основы Flutter",
+      "description": "Dart, виджеты, layout",
+      "order": 1,
+      "lessonsCount": 6,
+      "duration": 240
+    },
+    {
+      "id": "mod-4-2",
+      "courseId": "course-4",
+      "title": "Навигация и состояние",
+      "description": "Routing, Provider, Riverpod",
+      "order": 2,
+      "lessonsCount": 8,
+      "duration": 320
+    },
+    {
+      "id": "mod-6-1",
+      "courseId": "course-6",
+      "title": "Node.js основы",
+      "description": "Event loop, модули, npm",
+      "order": 1,
+      "lessonsCount": 6,
+      "duration": 240
+    },
+    {
+      "id": "mod-6-2",
+      "courseId": "course-6",
+      "title": "Express и REST API",
+      "description": "Маршруты, middleware, контроллеры",
+      "order": 2,
+      "lessonsCount": 9,
+      "duration": 360
+    },
+    {
+      "id": "mod-7-1",
+      "courseId": "course-7",
+      "title": "Основы ML",
+      "description": "Регрессия, классификация",
+      "order": 1,
+      "lessonsCount": 8,
+      "duration": 320
+    },
+    {
+      "id": "mod-7-2",
+      "courseId": "course-7",
+      "title": "Нейронные сети",
+      "description": "CNN, RNN, трансформеры",
+      "order": 2,
+      "lessonsCount": 12,
+      "duration": 480
+    },
+    {
+      "id": "mod-8-1",
+      "courseId": "course-8",
+      "title": "Docker fundamentals",
+      "description": "Контейнеры, образы, docker-compose",
+      "order": 1,
+      "lessonsCount": 7,
+      "duration": 280
+    },
+    {
+      "id": "mod-8-2",
+      "courseId": "course-8",
+      "title": "Kubernetes",
+      "description": "Поды, деплойменты, сервисы",
+      "order": 2,
+      "lessonsCount": 10,
+      "duration": 400
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-1-1-1",
+      "moduleId": "mod-1-1",
+      "title": "Что такое Angular?",
+      "description": "Обзор фреймворка, его возможности и экосистема",
+      "type": "video",
+      "order": 1,
+      "duration": 15,
+      "videoUrl": "https://example.com/ang/1-1-1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-1-1-2",
+      "moduleId": "mod-1-1",
+      "title": "Установка Node.js и Angular CLI",
+      "description": "Пошаговая настройка рабочего окружения",
+      "type": "video",
+      "order": 2,
+      "duration": 20,
+      "videoUrl": "https://example.com/ang/1-1-2.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-1-1-3",
+      "moduleId": "mod-1-1",
+      "title": "Создание первого проекта",
+      "description": "ng new, структура проекта, запуск dev-сервера",
+      "type": "video",
+      "order": 3,
+      "duration": 25,
+      "videoUrl": "https://example.com/ang/1-1-3.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-1-1-4",
+      "moduleId": "mod-1-1",
+      "title": "TypeScript основы для Angular",
+      "description": "Типы, интерфейсы, классы, декораторы",
+      "type": "text",
+      "order": 4,
+      "duration": 30,
+      "content": "TypeScript — надмножество JavaScript, добавляющее статическую типизацию. В Angular TS используется повсеместно...",
+      "isFree": false
+    },
+    {
+      "id": "les-1-1-5",
+      "moduleId": "mod-1-1",
+      "title": "Архитектура Angular-приложения",
+      "description": "Модули, компоненты, сервисы — как всё связано",
+      "type": "video",
+      "order": 5,
+      "duration": 25,
+      "videoUrl": "https://example.com/ang/1-1-5.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-1-6",
+      "moduleId": "mod-1-1",
+      "title": "Структура проекта",
+      "description": "Разбор файлов: main.ts, app.component, angular.json",
+      "type": "text",
+      "order": 6,
+      "duration": 20,
+      "content": "Каждый Angular-проект имеет стандартную структуру...",
+      "isFree": false
+    },
+    {
+      "id": "les-1-1-7",
+      "moduleId": "mod-1-1",
+      "title": "Запуск и отладка приложения",
+      "description": "ng serve, Chrome DevTools, Angular DevTools",
+      "type": "video",
+      "order": 7,
+      "duration": 25,
+      "videoUrl": "https://example.com/ang/1-1-7.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-1-8",
+      "moduleId": "mod-1-1",
+      "title": "Тест: Введение в Angular",
+      "description": "Проверьте знания по первому модулю",
+      "type": "quiz",
+      "order": 8,
+      "duration": 20,
+      "isFree": false
+    },
+    {
+      "id": "les-1-2-1",
+      "moduleId": "mod-1-2",
+      "title": "Анатомия компонента",
+      "description": "Класс, шаблон, стили, метаданные @Component",
+      "type": "video",
+      "order": 1,
+      "duration": 30,
+      "videoUrl": "https://example.com/ang/1-2-1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-1-2-2",
+      "moduleId": "mod-1-2",
+      "title": "Привязка данных",
+      "description": "Интерполяция, property binding, event binding",
+      "type": "video",
+      "order": 2,
+      "duration": 35,
+      "videoUrl": "https://example.com/ang/1-2-2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-2-3",
+      "moduleId": "mod-1-2",
+      "title": "Директивы *ngIf и *ngFor",
+      "description": "Условный рендеринг и циклы в шаблонах",
+      "type": "video",
+      "order": 3,
+      "duration": 40,
+      "videoUrl": "https://example.com/ang/1-2-3.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-2-4",
+      "moduleId": "mod-1-2",
+      "title": "ngClass и ngStyle",
+      "description": "Динамические стили и классы",
+      "type": "text",
+      "order": 4,
+      "duration": 25,
+      "content": "Директивы ngClass и ngStyle позволяют динамически менять оформление...",
+      "isFree": false
+    },
+    {
+      "id": "les-1-2-5",
+      "moduleId": "mod-1-2",
+      "title": "Pipes в Angular",
+      "description": "Встроенные и кастомные pipes",
+      "type": "video",
+      "order": 5,
+      "duration": 35,
+      "videoUrl": "https://example.com/ang/1-2-5.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-2-6",
+      "moduleId": "mod-1-2",
+      "title": "Обработка событий",
+      "description": "Event binding, $event, пользовательские события",
+      "type": "video",
+      "order": 6,
+      "duration": 40,
+      "videoUrl": "https://example.com/ang/1-2-6.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-2-7",
+      "moduleId": "mod-1-2",
+      "title": "Двусторонняя привязка [(ngModel)]",
+      "description": "FormsModule и двухсторонний data binding",
+      "type": "video",
+      "order": 7,
+      "duration": 35,
+      "videoUrl": "https://example.com/ang/1-2-7.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-2-8",
+      "moduleId": "mod-1-2",
+      "title": "Практика: список задач",
+      "description": "Создаём Todo-приложение с компонентами",
+      "type": "assignment",
+      "order": 8,
+      "duration": 80,
+      "isFree": false
+    },
+    {
+      "id": "les-1-3-1",
+      "moduleId": "mod-1-3",
+      "title": "Что такое сервисы?",
+      "description": "Зачем нужны сервисы в Angular",
+      "type": "video",
+      "order": 1,
+      "duration": 25,
+      "videoUrl": "https://example.com/ang/1-3-1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-1-3-2",
+      "moduleId": "mod-1-3",
+      "title": "Создание первого сервиса",
+      "description": "ng generate service, декоратор @Injectable",
+      "type": "video",
+      "order": 2,
+      "duration": 30,
+      "videoUrl": "https://example.com/ang/1-3-2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-3-3",
+      "moduleId": "mod-1-3",
+      "title": "Инъекция зависимостей",
+      "description": "DI-контейнер Angular, providedIn",
+      "type": "video",
+      "order": 3,
+      "duration": 40,
+      "videoUrl": "https://example.com/ang/1-3-3.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-3-4",
+      "moduleId": "mod-1-3",
+      "title": "Иерархия инжекторов",
+      "description": "Root, Module, Component уровни DI",
+      "type": "text",
+      "order": 4,
+      "duration": 35,
+      "content": "Angular имеет иерархическую систему инжекторов...",
+      "isFree": false
+    },
+    {
+      "id": "les-1-3-5",
+      "moduleId": "mod-1-3",
+      "title": "HttpClient и GET-запросы",
+      "description": "Модуль HttpClientModule, получение данных",
+      "type": "video",
+      "order": 5,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-3-5.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-3-6",
+      "moduleId": "mod-1-3",
+      "title": "POST, PUT, DELETE запросы",
+      "description": "CRUD-операции через HttpClient",
+      "type": "video",
+      "order": 6,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-3-6.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-3-7",
+      "moduleId": "mod-1-3",
+      "title": "HTTP Interceptors",
+      "description": "Перехват и модификация запросов",
+      "type": "video",
+      "order": 7,
+      "duration": 40,
+      "videoUrl": "https://example.com/ang/1-3-7.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-3-8",
+      "moduleId": "mod-1-3",
+      "title": "Практика: сервис авторизации",
+      "description": "Создаём AuthService с login/logout",
+      "type": "assignment",
+      "order": 8,
+      "duration": 100,
+      "isFree": false
+    },
+    {
+      "id": "les-1-4-1",
+      "moduleId": "mod-1-4",
+      "title": "Настройка роутера",
+      "description": "RouterModule, Routes, RouterOutlet",
+      "type": "video",
+      "order": 1,
+      "duration": 30,
+      "videoUrl": "https://example.com/ang/1-4-1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-1-4-2",
+      "moduleId": "mod-1-4",
+      "title": "Навигация между страницами",
+      "description": "routerLink, Router, navigate()",
+      "type": "video",
+      "order": 2,
+      "duration": 35,
+      "videoUrl": "https://example.com/ang/1-4-2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-4-3",
+      "moduleId": "mod-1-4",
+      "title": "Параметры маршрута",
+      "description": ":id в пути, ActivatedRoute, paramMap",
+      "type": "video",
+      "order": 3,
+      "duration": 40,
+      "videoUrl": "https://example.com/ang/1-4-3.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-4-4",
+      "moduleId": "mod-1-4",
+      "title": "Query-параметры и фрагменты",
+      "description": "queryParams, fragment, preserveQueryParams",
+      "type": "text",
+      "order": 4,
+      "duration": 25,
+      "content": "Query-параметры передаются после знака ? в URL...",
+      "isFree": false
+    },
+    {
+      "id": "les-1-4-5",
+      "moduleId": "mod-1-4",
+      "title": "Вложенные маршруты",
+      "description": "children, вложенные RouterOutlet",
+      "type": "video",
+      "order": 5,
+      "duration": 40,
+      "videoUrl": "https://example.com/ang/1-4-5.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-4-6",
+      "moduleId": "mod-1-4",
+      "title": "Guards: canActivate и canDeactivate",
+      "description": "Защита маршрутов, authGuard",
+      "type": "video",
+      "order": 6,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-4-6.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-4-7",
+      "moduleId": "mod-1-4",
+      "title": "Lazy Loading модулей",
+      "description": "loadChildren, оптимизация бандла",
+      "type": "video",
+      "order": 7,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-4-7.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-4-8",
+      "moduleId": "mod-1-4",
+      "title": "Практика: SPA с роутингом",
+      "description": "Создаём многостраничное приложение",
+      "type": "assignment",
+      "order": 8,
+      "duration": 80,
+      "isFree": false
+    },
+    {
+      "id": "les-1-5-1",
+      "moduleId": "mod-1-5",
+      "title": "Введение в RxJS",
+      "description": "Что такое реактивное программирование",
+      "type": "video",
+      "order": 1,
+      "duration": 35,
+      "videoUrl": "https://example.com/ang/1-5-1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-1-5-2",
+      "moduleId": "mod-1-5",
+      "title": "Observable и Observer",
+      "description": "Создание и подписка на Observable",
+      "type": "video",
+      "order": 2,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-5-2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-5-3",
+      "moduleId": "mod-1-5",
+      "title": "Subject и BehaviorSubject",
+      "description": "Многоадресные Observable",
+      "type": "video",
+      "order": 3,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-5-3.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-5-4",
+      "moduleId": "mod-1-5",
+      "title": "Операторы map, filter, tap",
+      "description": "Трансформация потоков данных",
+      "type": "video",
+      "order": 4,
+      "duration": 50,
+      "videoUrl": "https://example.com/ang/1-5-4.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-5-5",
+      "moduleId": "mod-1-5",
+      "title": "switchMap, mergeMap, concatMap",
+      "description": "Высшие операторы для вложенных Observable",
+      "type": "video",
+      "order": 5,
+      "duration": 55,
+      "videoUrl": "https://example.com/ang/1-5-5.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-5-6",
+      "moduleId": "mod-1-5",
+      "title": "Reactive Forms основы",
+      "description": "FormControl, FormGroup, FormBuilder",
+      "type": "video",
+      "order": 6,
+      "duration": 50,
+      "videoUrl": "https://example.com/ang/1-5-6.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-5-7",
+      "moduleId": "mod-1-5",
+      "title": "Валидация форм",
+      "description": "Встроенные и кастомные валидаторы",
+      "type": "video",
+      "order": 7,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-5-7.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-5-8",
+      "moduleId": "mod-1-5",
+      "title": "Практика: форма регистрации",
+      "description": "Сложная форма с валидацией и RxJS",
+      "type": "assignment",
+      "order": 8,
+      "duration": 75,
+      "isFree": false
+    },
+    {
+      "id": "les-1-6-1",
+      "moduleId": "mod-1-6",
+      "title": "Signals в Angular 16+",
+      "description": "Новый реактивный примитив",
+      "type": "video",
+      "order": 1,
+      "duration": 50,
+      "videoUrl": "https://example.com/ang/1-6-1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-1-6-2",
+      "moduleId": "mod-1-6",
+      "title": "Standalone компоненты",
+      "description": "Компоненты без NgModule",
+      "type": "video",
+      "order": 2,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-6-2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-6-3",
+      "moduleId": "mod-1-6",
+      "title": "Новый Control Flow",
+      "description": "@if, @for, @switch вместо структурных директив",
+      "type": "video",
+      "order": 3,
+      "duration": 40,
+      "videoUrl": "https://example.com/ang/1-6-3.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-6-4",
+      "moduleId": "mod-1-6",
+      "title": "Deferrable Views (@defer)",
+      "description": "Ленивая загрузка частей шаблона",
+      "type": "video",
+      "order": 4,
+      "duration": 45,
+      "videoUrl": "https://example.com/ang/1-6-4.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-6-5",
+      "moduleId": "mod-1-6",
+      "title": "SSR и Hydration",
+      "description": "Server-Side Rendering в Angular",
+      "type": "text",
+      "order": 5,
+      "duration": 60,
+      "content": "SSR позволяет рендерить приложение на сервере для лучшего SEO...",
+      "isFree": false
+    },
+    {
+      "id": "les-1-6-6",
+      "moduleId": "mod-1-6",
+      "title": "Оптимизация производительности",
+      "description": "OnPush, trackBy, change detection",
+      "type": "video",
+      "order": 6,
+      "duration": 120,
+      "videoUrl": "https://example.com/ang/1-6-6.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-6-7",
+      "moduleId": "mod-1-6",
+      "title": "Тестирование компонентов",
+      "description": "Jest, TestBed, unit-тесты",
+      "type": "video",
+      "order": 7,
+      "duration": 140,
+      "videoUrl": "https://example.com/ang/1-6-7.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-1-6-8",
+      "moduleId": "mod-1-6",
+      "title": "Заключение курса: ваши следующие шаги",
+      "description": "Подводим итоги, составляем план дальнейшего развития и разбираем полезные ресурсы",
+      "type": "video",
+      "order": 9,
+      "duration": 30,
+      "videoUrl": "https://example.com/ang/1-6-9.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-2-1-1",
+      "moduleId": "mod-2-1",
+      "title": "JSX и компоненты",
+      "description": "Основы React, создание компонентов",
+      "type": "video",
+      "order": 1,
+      "duration": 20,
+      "videoUrl": "https://example.com/react1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-2-1-2",
+      "moduleId": "mod-2-1",
+      "title": "Хуки useState и useEffect",
+      "description": "Состояние и побочные эффекты",
+      "type": "video",
+      "order": 2,
+      "duration": 30,
+      "videoUrl": "https://example.com/react2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-3-1-1",
+      "moduleId": "mod-3-1",
+      "title": "Установка Python и Jupyter",
+      "description": "Настройка окружения для DS",
+      "type": "video",
+      "order": 1,
+      "duration": 18,
+      "videoUrl": "https://example.com/py1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-3-1-2",
+      "moduleId": "mod-3-1",
+      "title": "Переменные и типы данных",
+      "description": "int, str, list, dict, tuple",
+      "type": "text",
+      "order": 2,
+      "duration": 25,
+      "content": "Python имеет динамическую типизацию...",
+      "isFree": false
+    },
+    {
+      "id": "les-3-2-1",
+      "moduleId": "mod-3-2",
+      "title": "Введение в Pandas",
+      "description": "DataFrame, Series, базовые операции",
+      "type": "video",
+      "order": 1,
+      "duration": 35,
+      "videoUrl": "https://example.com/pandas1.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-3-2-2",
+      "moduleId": "mod-3-2",
+      "title": "Чтение данных из CSV",
+      "description": "pd.read_csv, параметры импорта",
+      "type": "video",
+      "order": 2,
+      "duration": 28,
+      "videoUrl": "https://example.com/pandas2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-3-2-3",
+      "moduleId": "mod-3-2",
+      "title": "Задание: анализ датасета",
+      "description": "Практическая работа с данными",
+      "type": "assignment",
+      "order": 3,
+      "duration": 60,
+      "isFree": false
+    },
+    {
+      "id": "les-4-1-1",
+      "moduleId": "mod-4-1",
+      "title": "Введение в Flutter и Dart",
+      "description": "Что такое Flutter, почему он популярен",
+      "type": "video",
+      "order": 1,
+      "duration": 16,
+      "videoUrl": "https://example.com/flutter1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-4-1-2",
+      "moduleId": "mod-4-1",
+      "title": "Виджеты: первый опыт",
+      "description": "Text, Row, Column, Container",
+      "type": "video",
+      "order": 2,
+      "duration": 30,
+      "videoUrl": "https://example.com/flutter2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-6-1-1",
+      "moduleId": "mod-6-1",
+      "title": "Что такое Node.js",
+      "description": "Event loop, V8, асинхронность",
+      "type": "video",
+      "order": 1,
+      "duration": 22,
+      "videoUrl": "https://example.com/node1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-6-1-2",
+      "moduleId": "mod-6-1",
+      "title": "Модули и npm",
+      "description": "require/import, package.json",
+      "type": "video",
+      "order": 2,
+      "duration": 28,
+      "videoUrl": "https://example.com/node2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-6-2-1",
+      "moduleId": "mod-6-2",
+      "title": "Первое Express-приложение",
+      "description": "Создание сервера, маршруты",
+      "type": "video",
+      "order": 1,
+      "duration": 30,
+      "videoUrl": "https://example.com/express1.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-6-2-2",
+      "moduleId": "mod-6-2",
+      "title": "REST API: принципы",
+      "description": "HTTP-методы, статусы, ресурсы",
+      "type": "text",
+      "order": 2,
+      "duration": 25,
+      "content": "REST — архитектурный стиль для построения API...",
+      "isFree": false
+    },
+    {
+      "id": "les-7-1-1",
+      "moduleId": "mod-7-1",
+      "title": "Линейная регрессия",
+      "description": "Математика и реализация",
+      "type": "video",
+      "order": 1,
+      "duration": 40,
+      "videoUrl": "https://example.com/ml1.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-7-1-2",
+      "moduleId": "mod-7-1",
+      "title": "Логистическая регрессия",
+      "description": "Классификация, sigmoid, loss",
+      "type": "video",
+      "order": 2,
+      "duration": 45,
+      "videoUrl": "https://example.com/ml2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-7-2-1",
+      "moduleId": "mod-7-2",
+      "title": "Перцептрон",
+      "description": "Основы нейронных сетей",
+      "type": "video",
+      "order": 1,
+      "duration": 35,
+      "videoUrl": "https://example.com/nn1.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-7-2-2",
+      "moduleId": "mod-7-2",
+      "title": "Обратное распространение",
+      "description": "Backpropagation, градиентный спуск",
+      "type": "text",
+      "order": 2,
+      "duration": 50,
+      "content": "Backpropagation — алгоритм обучения нейронных сетей...",
+      "isFree": false
+    },
+    {
+      "id": "les-8-1-1",
+      "moduleId": "mod-8-1",
+      "title": "Что такое Docker",
+      "description": "Контейнеризация, образы, контейнеры",
+      "type": "video",
+      "order": 1,
+      "duration": 25,
+      "videoUrl": "https://example.com/docker1.mp4",
+      "isFree": true
+    },
+    {
+      "id": "les-8-1-2",
+      "moduleId": "mod-8-1",
+      "title": "Первый Dockerfile",
+      "description": "Создание образа приложения",
+      "type": "video",
+      "order": 2,
+      "duration": 30,
+      "videoUrl": "https://example.com/docker2.mp4",
+      "isFree": false
+    },
+    {
+      "id": "les-8-2-1",
+      "moduleId": "mod-8-2",
+      "title": "Введение в Kubernetes",
+      "description": "Архитектура, поды, деплойменты",
+      "type": "video",
+      "order": 1,
+      "duration": 40,
+      "videoUrl": "https://example.com/k8s1.mp4",
+      "isFree": false
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "enr-1797271113895",
+      "userId": "user-1797111486685",
+      "courseId": "course-1",
+      "enrolledAt": "2026-12-14T17:58:33.886Z",
+      "completedLessons": 1,
+      "totalLessons": 48,
+      "percentage": 2,
+      "lastLessonId": "les-1-1-1"
+    },
+    {
+      "id": "enr-1797271124838",
+      "userId": "user-1797111486685",
+      "courseId": "course-2",
+      "enrolledAt": "2026-12-14T17:58:44.830Z",
+      "completedLessons": 2,
+      "totalLessons": 42,
+      "percentage": 5,
+      "lastLessonId": "les-2-1-2"
+    },
+    {
+      "id": "enr-1797271936318",
+      "userId": "user-1797111486685",
+      "courseId": "course-3",
+      "enrolledAt": "2026-12-14T18:12:16.310Z",
+      "completedLessons": 0,
+      "totalLessons": 60,
+      "percentage": 0
+    }
+  ],
+  "reviews": []
+}

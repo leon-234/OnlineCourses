@@ -1,0 +1,140 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.admin-layout__sidebar {
+  width: 260px;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  flex-shrink: 0;
+}
+
+.admin-layout__brand {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  border-bottom: 1px solid #1e293b;
+  margin-bottom: 1rem;
+}
+
+.admin-layout__logo {
+  color: white;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.admin-layout__logo:hover {
+  opacity: 0.85;
+}
+
+.admin-layout__role {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ✅ НОВОЕ: ссылка назад в профиль */
+.admin-layout__back {
+  display: block;
+  margin: 0 0.75rem 0.75rem 0.75rem;
+  padding: 0.6rem 1rem;
+  color: #a5b4fc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+  border: 1px solid rgba(165, 180, 252, 0.2);
+}
+
+.admin-layout__back:hover {
+  background: rgba(165, 180, 252, 0.1);
+  color: white;
+  border-color: rgba(165, 180, 252, 0.4);
+}
+
+.admin-layout__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+  flex: 1;
+}
+
+.admin-layout__link {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.admin-layout__link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.admin-layout__link.active {
+  background: #6366f1;
+  color: white;
+  font-weight: 600;
+}
+
+.admin-layout__footer {
+  padding: 1rem 1.5rem 0 1.5rem;
+  border-top: 1px solid #1e293b;
+}
+
+.admin-layout__logout {
+  width: 100%;
+  padding: 0.65rem;
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.admin-layout__logout:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+}
+
+.admin-layout__content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .admin-layout__sidebar {
+    width: 220px;
+  }
+  .admin-layout__content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-layout__sidebar {
+    width: 180px;
+  }
+  .admin-layout__logo {
+    font-size: 1rem;
+  }
+  .admin-layout__back {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .admin-layout__link {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.75rem;
+  }
+}

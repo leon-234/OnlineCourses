@@ -1,0 +1,197 @@
+<div class="curriculum-page">
+  <header class="curriculum-page__header">
+    <a [routerLink]="['/instructor/courses', courseId(), 'edit']" class="curriculum-page__back">
+      ← Назад к курсу
+    </a>
+    <div>
+      <h1 class="curriculum-page__title">Программа курса</h1>
+      @if (course()) {
+        <p class="curriculum-page__subtitle">{{ course()!.title }}</p>
+      }
+    </div>
+    <button class="btn btn--primary" (click)="openModuleModal('create')">
+      ➕ Добавить модуль
+    </button>
+  </header>
+
+  @if (isLoading()) {
+    <div class="curriculum-page__loading">Загрузка...</div>
+  } @else if (!course()) {
+    <div class="curriculum-page__error">Курс не найден</div>
+  } @else {
+    <div class="modules-list">
+      @for (module of modules(); track module.id; let i = $index) {
+        <div class="module-card">
+          <div class="module-card__header">
+            <div class="module-card__number">{{ i + 1 }}</div>
+            <div class="module-card__info">
+              <h3 class="module-card__title">{{ module.title }}</h3>
+              @if (module.description) {
+                <p class="module-card__description">{{ module.description }}</p>
+              }
+              <div class="module-card__meta">
+                <span>{{ lessonsFor(module.id).length }} {{ lessonsFor(module.id).length | plural: ['урок', 'урока', 'уроков'] }}</span>
+                <span>⏱ {{ module.duration | duration }}</span>
+              </div>
+            </div>
+            <div class="module-card__actions">
+              <button class="btn btn--secondary btn--sm" (click)="openModuleModal('edit', module)">
+                ✏️
+              </button>
+              <button class="btn btn--danger btn--sm" (click)="deleteModule(module)">
+                🗑️
+              </button>
+            </div>
+          </div>
+
+          <div class="module-card__lessons">
+            @for (lesson of lessonsFor(module.id); track lesson.id; let j = $index) {
+              <div class="lesson-item">
+                <span class="lesson-item__number">{{ j + 1 }}</span>
+                <span class="lesson-item__icon">{{ lessonIcon(lesson.type) }}</span>
+                <div class="lesson-item__info">
+                  <div class="lesson-item__title">{{ lesson.title }}</div>
+                  <div class="lesson-item__meta">
+                    <span>{{ typeLabel(lesson.type) }}</span>
+                    <span>⏱ {{ lesson.duration | duration }}</span>
+                    @if (lesson.isFree) {
+                      <span class="lesson-item__free">Бесплатно</span>
+                    }
+                  </div>
+                </div>
+                <div class="lesson-item__actions">
+                  <button class="btn btn--secondary btn--sm" (click)="openLessonModal('edit', module.id, lesson)">
+                    ✏️
+                  </button>
+                  <button class="btn btn--danger btn--sm" (click)="deleteLesson(lesson)">
+                    🗑️
+                  </button>
+                </div>
+              </div>
+            } @empty {
+              <div class="lesson-item lesson-item--empty">
+                Уроки пока не добавлены
+              </div>
+            }
+
+            <button class="btn btn--ghost btn--full" (click)="openLessonModal('create', module.id)">
+              ➕ Добавить урок
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <div class="curriculum-page__empty">
+          <div class="curriculum-page__empty-icon">📚</div>
+          <h3>Программа курса пока пуста</h3>
+          <p>Добавьте первый модуль и начните наполнять курс уроками</p>
+          <button class="btn btn--primary" (click)="openModuleModal('create')">
+            ➕ Добавить модуль
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Модальное окно для модуля -->
+  @if (modalType() === 'module') {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal__header">
+          <h2>{{ modalMode() === 'create' ? 'Новый модуль' : 'Редактирование модуля' }}</h2>
+          <button class="modal__close" (click)="closeModal()">✕</button>
+        </div>
+        <form [formGroup]="moduleForm" (ngSubmit)="saveModule()" class="modal__body">
+          <div class="form-group">
+            <label class="form-label">Название модуля *</label>
+            <input type="text" formControlName="title" class="form-input" />
+            @if (moduleForm.get('title')?.touched && moduleForm.get('title')?.invalid) {
+              <div class="form-error">Название обязательно</div>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label">Описание</label>
+            <textarea formControlName="description" class="form-input form-input--textarea" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Длительность (мин) *</label>
+            <input type="number" formControlName="duration" class="form-input" min="1" />
+          </div>
+          <div class="modal__footer">
+            <button type="button" class="btn btn--ghost" (click)="closeModal()">Отмена</button>
+            <button type="submit" class="btn btn--primary" [disabled]="moduleForm.invalid || isSaving()">
+              {{ isSaving() ? 'Сохранение...' : 'Сохранить' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Модальное окно для урока -->
+  @if (modalType() === 'lesson') {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div class="modal modal--large" (click)="$event.stopPropagation()">
+        <div class="modal__header">
+          <h2>{{ modalMode() === 'create' ? 'Новый урок' : 'Редактирование урока' }}</h2>
+          <button class="modal__close" (click)="closeModal()">✕</button>
+        </div>
+        <form [formGroup]="lessonForm" (ngSubmit)="saveLesson()" class="modal__body">
+          <div class="form-group">
+            <label class="form-label">Название урока *</label>
+            <input type="text" formControlName="title" class="form-input" />
+            @if (lessonForm.get('title')?.touched && lessonForm.get('title')?.invalid) {
+              <div class="form-error">Название обязательно</div>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label">Описание</label>
+            <textarea formControlName="description" class="form-input form-input--textarea" rows="2"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Тип урока *</label>
+              <select formControlName="type" class="form-input">
+                <option value="video">Видео</option>
+                <option value="text">Текст</option>
+                <option value="quiz">Тест</option>
+                <option value="assignment">Задание</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Длительность (мин) *</label>
+              <input type="number" formControlName="duration" class="form-input" min="1" />
+            </div>
+          </div>
+
+          @if (lessonForm.get('type')?.value === 'video') {
+            <div class="form-group">
+              <label class="form-label">URL видео</label>
+              <input type="url" formControlName="videoUrl" class="form-input" placeholder="https://..." />
+            </div>
+          }
+
+          @if (lessonForm.get('type')?.value === 'text') {
+            <div class="form-group">
+              <label class="form-label">Содержимое</label>
+              <textarea formControlName="content" class="form-input form-input--textarea" rows="5"></textarea>
+            </div>
+          }
+
+          <div class="form-group">
+            <label class="checkbox">
+              <input type="checkbox" formControlName="isFree" />
+              <span>Бесплатный урок</span>
+            </label>
+          </div>
+
+          <div class="modal__footer">
+            <button type="button" class="btn btn--ghost" (click)="closeModal()">Отмена</button>
+            <button type="submit" class="btn btn--primary" [disabled]="lessonForm.invalid || isSaving()">
+              {{ isSaving() ? 'Сохранение...' : 'Сохранить' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

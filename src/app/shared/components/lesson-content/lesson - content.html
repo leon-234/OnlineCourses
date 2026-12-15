@@ -1,0 +1,47 @@
+<div class="content">
+  <div class="content__header">
+    <span class="content__type">{{ typeLabel() }}</span>
+    <span class="content__duration">⏱ {{ lesson().duration | duration }}</span>
+  </div>
+
+  <h1 class="content__title">{{ lesson().title }}</h1>
+  @if (lesson().description) {
+    <p class="content__description">{{ lesson().description }}</p>
+  }
+
+  <div class="content__body">
+    @switch (lesson().type) {
+      @case ('video') {
+        <div class="content__video-wrapper">
+          <video
+            class="content__video"
+            controls
+            [src]="lesson().videoUrl ?? ''"
+            poster="https://picsum.photos/seed/{{ lesson().id }}/1280/720"
+          >
+            Ваш браузер не поддерживает видео.
+          </video>
+        </div>
+      }
+      @case ('text') {
+        <article class="content__text">
+          {{ lesson().content ?? 'Содержимое урока скоро появится.' }}
+        </article>
+      }
+      @case ('quiz') {
+        <div class="content__placeholder">
+          <div class="content__placeholder-icon">❓</div>
+          <h3>Тест по теме</h3>
+          <p>Здесь будет интерактивный тест для проверки знаний.</p>
+        </div>
+      }
+      @case ('assignment') {
+        <div class="content__placeholder">
+          <div class="content__placeholder-icon">📝</div>
+          <h3>Практическое задание</h3>
+          <p>Выполните задание и загрузите результат для проверки.</p>
+        </div>
+      }
+    }
+  </div>
+</div>

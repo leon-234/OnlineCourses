@@ -1,0 +1,104 @@
+<div class="dashboard">
+  <header class="dashboard__header">
+    <div>
+      <h1 class="dashboard__title">Мои курсы</h1>
+      <p class="dashboard__subtitle">
+        Управляйте своими курсами и отслеживайте статистику
+      </p>
+    </div>
+    <a routerLink="/instructor/courses/new" class="btn btn--primary">
+      ➕ Создать курс
+    </a>
+  </header>
+
+  <!-- Статистика -->
+  <div class="dashboard__stats">
+    <div class="stat-card">
+      <div class="stat-card__icon stat-card__icon--blue">📚</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ myCoursesCount() }}</div>
+        <div class="stat-card__label">Всего курсов</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__icon stat-card__icon--green">✅</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ publishedCoursesCount() }}</div>
+        <div class="stat-card__label">Опубликовано</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__icon stat-card__icon--yellow">📝</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ draftCoursesCount() }}</div>
+        <div class="stat-card__label">Черновики</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card__icon stat-card__icon--purple">👥</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ totalStudents() }}</div>
+        <div class="stat-card__label">Студентов</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Список курсов -->
+  <section class="dashboard__section">
+    <h2 class="dashboard__section-title">Все курсы</h2>
+
+    @if (myCourses().length === 0) {
+      <div class="dashboard__empty">
+        <div class="dashboard__empty-icon">📚</div>
+        <h3>У вас пока нет курсов</h3>
+        <p>Создайте свой первый курс и начните делиться знаниями!</p>
+        <a routerLink="/instructor/courses/new" class="btn btn--primary">
+          Создать курс
+        </a>
+      </div>
+    } @else {
+      <div class="courses-list">
+        @for (course of myCourses(); track course.id) {
+          <div class="course-row">
+            <img
+              [src]="course.thumbnail"
+              [alt]="course.title"
+              class="course-row__image"
+            />
+            <div class="course-row__info">
+              <h3 class="course-row__title">{{ course.title }}</h3>
+              <div class="course-row__meta">
+                    <span
+                      class="course-row__status"
+                      [class.course-row__status--published]="course.status === 'published'"
+                      [class.course-row__status--draft]="course.status === 'draft'"
+                      [class.course-row__status--archived]="course.status === 'archived'"
+                    >
+                      {{ statusLabel(course.status) }}
+                    </span>
+                <span>📚 {{ course.lessonsCount }} уроков</span>
+                <span>👥 {{ course.studentsCount }} студентов</span>
+                <span>⭐ {{ course.rating.toFixed(1) }}</span>
+                <span>💰 {{ course.price | price: course.currency }}</span>
+              </div>
+            </div>
+            <div class="course-row__actions">
+              <a
+                [routerLink]="['/instructor/courses', course.id, 'edit']"
+                class="btn btn--secondary"
+              >
+                ✏️ Редактировать
+              </a>
+              <button
+                class="btn btn--danger"
+                (click)="deleteCourse(course)"
+              >
+                🗑️
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</div>

@@ -1,0 +1,206 @@
+<div class="auth">
+  <div class="auth__card">
+    <h1 class="auth__title">
+      {{ activeTab() === 'login' ? 'Вход в аккаунт' : 'Регистрация' }}
+    </h1>
+
+    <!-- Переключатель вкладок -->
+    <div class="auth__tabs">
+      <button
+        class="auth__tab"
+        [class.auth__tab--active]="activeTab() === 'login'"
+        (click)="switchTab('login')"
+      >
+        Вход
+      </button>
+      <button
+        class="auth__tab"
+        [class.auth__tab--active]="activeTab() === 'register'"
+        (click)="switchTab('register')"
+      >
+        Регистрация
+      </button>
+    </div>
+
+    <!-- Форма входа -->
+    @if (activeTab() === 'login') {
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth__form">
+        <div class="form-group">
+          <label for="login-email" class="form-label">Email</label>
+          <input
+            id="login-email"
+            type="email"
+            formControlName="email"
+            class="form-input"
+            placeholder="your@email.com"
+            autocomplete="email"
+          />
+          @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+            <div class="form-error">
+              @if (loginForm.get('email')?.errors?.['required']) {
+                <span>Email обязателен</span>
+              }
+              @if (loginForm.get('email')?.errors?.['email']) {
+                <span>Некорректный email</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="login-password" class="form-label">Пароль</label>
+          <input
+            id="login-password"
+            type="password"
+            formControlName="password"
+            class="form-input"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+            <div class="form-error">
+              @if (loginForm.get('password')?.errors?.['required']) {
+                <span>Пароль обязателен</span>
+              }
+              @if (loginForm.get('password')?.errors?.['minlength']) {
+                <span>Минимум 6 символов</span>
+              }
+            </div>
+          }
+        </div>
+
+        @if (loginError()) {
+          <div class="auth__error">{{ loginError() }}</div>
+        }
+
+        <button
+          type="submit"
+          class="auth__submit"
+          [disabled]="loginForm.invalid || isLoading()"
+        >
+          {{ isLoading() ? 'Вход...' : 'Войти' }}
+        </button>
+      </form>
+    }
+
+    <!-- Форма регистрации -->
+    @if (activeTab() === 'register') {
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="auth__form">
+        <div class="form-group">
+          <label for="register-name" class="form-label">Имя</label>
+          <input
+            id="register-name"
+            type="text"
+            formControlName="name"
+            class="form-input"
+            placeholder="Иван Петров"
+            autocomplete="name"
+          />
+          @if (registerForm.get('name')?.touched && registerForm.get('name')?.invalid) {
+            <div class="form-error">
+              @if (registerForm.get('name')?.errors?.['required']) {
+                <span>Имя обязательно</span>
+              }
+              @if (registerForm.get('name')?.errors?.['minlength']) {
+                <span>Минимум 2 символа</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="register-email" class="form-label">Email</label>
+          <input
+            id="register-email"
+            type="email"
+            formControlName="email"
+            class="form-input"
+            placeholder="your@email.com"
+            autocomplete="email"
+          />
+          @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+            <div class="form-error">
+              @if (registerForm.get('email')?.errors?.['required']) {
+                <span>Email обязателен</span>
+              }
+              @if (registerForm.get('email')?.errors?.['email']) {
+                <span>Некорректный email</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="register-password" class="form-label">Пароль</label>
+          <input
+            id="register-password"
+            type="password"
+            formControlName="password"
+            class="form-input"
+            placeholder="Минимум 6 символов"
+            autocomplete="new-password"
+          />
+          @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+            <div class="form-error">
+              @if (registerForm.get('password')?.errors?.['required']) {
+                <span>Пароль обязателен</span>
+              }
+              @if (registerForm.get('password')?.errors?.['minlength']) {
+                <span>Минимум 6 символов</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- ✅ НОВОЕ: Подтверждение пароля -->
+        <div class="form-group">
+          <label for="register-confirm-password" class="form-label">
+            Подтверждение пароля
+          </label>
+          <input
+            id="register-confirm-password"
+            type="password"
+            formControlName="confirmPassword"
+            class="form-input"
+            placeholder="Повторите пароль"
+            autocomplete="new-password"
+          />
+          @if (registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid) {
+            <div class="form-error">
+              @if (registerForm.get('confirmPassword')?.errors?.['required']) {
+                <span>Подтверждение пароля обязательно</span>
+              }
+              @if (registerForm.get('confirmPassword')?.errors?.['passwordMismatch']) {
+                <span>Пароли не совпадают</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="register-role" class="form-label">Я хочу</label>
+          <select
+            id="register-role"
+            formControlName="role"
+            class="form-input"
+          >
+            <option value="student">Изучать курсы</option>
+            <option value="instructor">Создавать курсы</option>
+          </select>
+        </div>
+
+        @if (registerError()) {
+          <div class="auth__error">{{ registerError() }}</div>
+        }
+
+        <button
+          type="submit"
+          class="auth__submit"
+          [disabled]="registerForm.invalid || isLoading()"
+        >
+          {{ isLoading() ? 'Регистрация...' : 'Зарегистрироваться' }}
+        </button>
+      </form>
+    }
+  </div>
+</div>

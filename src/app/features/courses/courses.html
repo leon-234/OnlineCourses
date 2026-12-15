@@ -1,0 +1,20 @@
+<div class="courses">
+  <h2>Каталог курсов</h2>
+  <app-course-filters />
+  @if (isLoading()) {
+    <div class="courses__loading">Загрузка курсов...</div>
+  } @else if (filteredCourses().length === 0) {
+    <div class="courses__empty">
+      <p>😕 Курсы не найдены</p>
+      <p class="courses__empty-hint">
+        Попробуйте изменить параметры поиска или сбросить фильтры
+      </p>
+    </div>
+  } @else {
+    <div class="courses__grid">
+      @for (course of filteredCourses(); track course.id) {
+        <app-course-card [course]="course" />
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,32 @@
+<div class="admin-layout">
+  <aside class="admin-layout__sidebar">
+    <div class="admin-layout__brand">
+      <a routerLink="/" class="admin-layout__logo">🎓 Онлайн курсы</a>
+      <span class="admin-layout__role">Админ-панель</span>
+    </div>
+
+    <!-- ✅ НОВОЕ: ссылка назад в профиль -->
+    <a routerLink="/profile" class="admin-layout__back">
+      ← В профиль
+    </a>
+
+    <nav class="admin-layout__nav">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" class="admin-layout__link">
+        📊 Дашборд
+      </a>
+      <a routerLink="/admin/users" routerLinkActive="active" class="admin-layout__link">
+        👥 Пользователи
+      </a>
+      <a routerLink="/admin/courses" routerLinkActive="active" class="admin-layout__link">
+        📚 Все курсы
+      </a>
+    </nav>
+
+    <div class="admin-layout__footer">
+      <button class="admin-layout__logout" (click)="logout()">🚪 Выйти</button>
+    </div>
+  </aside>
+  <main class="admin-layout__content">
+    <router-outlet />
+  </main>
+</div>

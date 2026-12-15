@@ -1,0 +1,58 @@
+# ===== Node.js =====
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# ===== Angular =====
+/dist
+/.angular/cache
+/out-tsc
+/tmp
+/bazel-out
+
+# ===== Backend (NestJS) =====
+backend/node_modules/
+backend/dist/
+backend/.angular/
+
+# ===== IDEs =====
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+
+# ===== System =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Environment =====
+.env
+.env.local
+.env.*.local
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Testing =====
+/coverage
+test-results/
+
+# ===== Misc =====
+.sass-cache/
+connect.lock
+libpeerconnection.log
+testem.log
+typings/
+__screenshots__/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace

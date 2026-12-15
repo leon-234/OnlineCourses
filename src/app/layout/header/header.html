@@ -1,0 +1,222 @@
+<header class="header">
+  <div class="header__container">
+    <!-- Логотип -->
+    <a routerLink="/" class="header__logo">
+      <span class="header__logo-icon">🎓</span>
+      <span class="header__logo-text">Онлайн курсы</span>
+    </a>
+
+    <!-- Навигация (desktop) -->
+    <nav class="header__nav">
+      <a routerLink="/courses" routerLinkActive="active" class="header__nav-link">
+        Курсы
+      </a>
+
+      @if (isAuthenticated()) {
+        <a
+          routerLink="/profile"
+          routerLinkActive="active"
+          class="header__nav-link header__nav-link--with-badge"
+        >
+          Мой профиль
+          @if (enrolledCount() > 0) {
+            <span class="header__badge">{{ enrolledCount() }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <!-- Правая часть: пользователь -->
+    <div class="header__actions">
+      @if (isAuthenticated()) {
+        <div class="header__dropdown">
+          <button
+            class="header__user-button"
+            (click)="toggleDropdown()"
+            [class.header__user-button--open]="isDropdownOpen()"
+            type="button"
+          >
+            <img
+              [src]="userAvatar()"
+              [alt]="userName()"
+              class="header__avatar"
+            />
+            <span class="header__user-name">{{ userName() }}</span>
+            <span class="header__chevron">▾</span>
+          </button>
+
+          @if (isDropdownOpen()) {
+            <div class="header__dropdown-menu">
+              <div class="header__dropdown-header">
+                <img
+                  [src]="userAvatar()"
+                  [alt]="userName()"
+                  class="header__dropdown-avatar"
+                />
+                <div class="header__dropdown-info">
+                  <div class="header__dropdown-name">{{ userName() }}</div>
+                  <div class="header__dropdown-email">
+                    {{ userEmail() }}
+                  </div>
+                </div>
+              </div>
+
+              @if (userRole()) {
+                <div class="header__dropdown-role">
+                  {{ roleLabel() }}
+                </div>
+              }
+
+              <div class="header__dropdown-divider"></div>
+
+              <a
+                routerLink="/profile"
+                class="header__dropdown-item"
+                (click)="closeDropdown()"
+              >
+                <span class="header__dropdown-icon">👤</span>
+                <span>Профиль</span>
+              </a>
+
+              @if (isInstructor()) {
+                <a
+                  routerLink="/instructor/dashboard"
+                  class="header__dropdown-item"
+                  (click)="closeDropdown()"
+                >
+                  <span class="header__dropdown-icon">📚</span>
+                  <span>Панель преподавателя</span>
+                </a>
+              }
+
+              @if (isAdmin()) {
+                <a
+                  routerLink="/admin/dashboard"
+                  class="header__dropdown-item"
+                  (click)="closeDropdown()"
+                >
+                  <span class="header__dropdown-icon">⚙️</span>
+                  <span>Админ-панель</span>
+                </a>
+              }
+
+              <div class="header__dropdown-divider"></div>
+
+              <button
+                class="header__dropdown-item header__dropdown-item--logout"
+                (click)="onLogout()"
+                type="button"
+              >
+                <span class="header__dropdown-icon">🚪</span>
+                <span>Выйти</span>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/auth" class="header__login-button">
+          Войти
+        </a>
+      }
+
+      <!-- Бургер (mobile) -->
+      <button
+        class="header__burger"
+        (click)="toggleMobileMenu()"
+        [class.header__burger--open]="isMobileMenuOpen()"
+        type="button"
+        aria-label="Меню"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Мобильное меню -->
+  @if (isMobileMenuOpen()) {
+    <div class="header__mobile-menu">
+      <div class="header__mobile-search">
+        <span class="header__search-icon">🔍</span>
+        <input
+          type="text"
+          class="header__search-input"
+          placeholder="Поиск курсов..."
+          [(ngModel)]="mobileSearchQuery"
+          (keyup.enter)="onMobileSearch()"
+        />
+      </div>
+
+      <nav class="header__mobile-nav">
+        <a
+          routerLink="/courses"
+          routerLinkActive="active"
+          class="header__mobile-link"
+          (click)="closeMobileMenu()"
+        >
+          📚 Все курсы
+        </a>
+
+        @if (isAuthenticated()) {
+          <a
+            routerLink="/profile"
+            routerLinkActive="active"
+            class="header__mobile-link"
+            (click)="closeMobileMenu()"
+          >
+            👤 Мои курсы
+            @if (enrolledCount() > 0) {
+              <span class="header__badge">{{ enrolledCount() }}</span>
+            }
+          </a>
+
+          @if (isInstructor()) {
+            <a
+              routerLink="/instructor/dashboard"
+              class="header__mobile-link"
+              (click)="closeMobileMenu()"
+            >
+              🎓 Панель преподавателя
+            </a>
+          }
+
+          @if (isAdmin()) {
+            <a
+              routerLink="/admin/dashboard"
+              class="header__mobile-link"
+              (click)="closeMobileMenu()"
+            >
+              ⚙️ Админ-панель
+            </a>
+          }
+        } @else {
+          <a
+            routerLink="/auth"
+            class="header__mobile-link"
+            (click)="closeMobileMenu()"
+          >
+            🔐 Войти
+          </a>
+        }
+      </nav>
+
+      @if (isAuthenticated()) {
+        <div class="header__mobile-user">
+          <img
+            [src]="userAvatar()"
+            [alt]="userName()"
+            class="header__mobile-avatar"
+          />
+          <div class="header__mobile-user-info">
+            <div class="header__mobile-user-name">{{ userName() }}</div>
+            <div class="header__mobile-user-email">{{ userEmail() }}</div>
+          </div>
+          <button class="header__mobile-logout" (click)="onLogout()">
+            Выйти
+          </button>
+        </div>
+      }
+    </div>
+  }
+</header>

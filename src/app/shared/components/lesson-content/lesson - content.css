@@ -1,0 +1,90 @@
+.content {
+  padding: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.content__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.content__type {
+  padding: 4px 12px;
+  background: #667eea;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.content__duration {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.content__title {
+  font-size: 1.75rem;
+  color: white;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+}
+
+.content__description {
+  color: #a5b4fc;
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+}
+
+.content__body {
+  margin-top: 1.5rem;
+}
+
+.content__video-wrapper {
+  background: black;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.content__video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.content__text {
+  background: #1a1a32;
+  color: #e5e7eb;
+  padding: 2rem;
+  border-radius: 12px;
+  line-height: 1.7;
+  font-size: 1rem;
+  white-space: pre-line;
+}
+
+.content__placeholder {
+  background: #1a1a32;
+  padding: 3rem 2rem;
+  border-radius: 12px;
+  text-align: center;
+  color: #d1d5db;
+}
+
+.content__placeholder-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.content__placeholder h3 {
+  margin: 0 0 0.5rem 0;
+  color: white;
+}
+
+.content__placeholder p {
+  margin: 0;
+  color: #888;
+}

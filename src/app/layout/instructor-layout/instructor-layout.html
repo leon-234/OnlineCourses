@@ -1,0 +1,38 @@
+<div class="instructor-layout">
+  <aside class="instructor-layout__sidebar">
+    <div class="instructor-layout__brand">
+      <a routerLink="/" class="instructor-layout__logo">🎓 Онлайн курсы</a>
+      <span class="instructor-layout__role">Панель преподавателя</span>
+    </div>
+
+    <nav class="instructor-layout__nav">
+      <a
+        routerLink="/instructor/dashboard"
+        routerLinkActive="active"
+        class="instructor-layout__link"
+      >
+        📊 Мои курсы
+      </a>
+      <a
+        routerLink="/instructor/courses/new"
+        routerLinkActive="active"
+        class="instructor-layout__link"
+      >
+        ➕ Создать курс
+      </a>
+      <a routerLink="/profile" class="instructor-layout__link">
+        👤 Мой профиль
+      </a>
+    </nav>
+
+    <div class="instructor-layout__footer">
+      <button class="instructor-layout__logout" (click)="logout()">
+        🚪 Выйти
+      </button>
+    </div>
+  </aside>
+
+  <main class="instructor-layout__content">
+    <router-outlet />
+  </main>
+</div>

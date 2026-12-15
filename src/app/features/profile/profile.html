@@ -1,0 +1,227 @@
+<div class="profile">
+  <!-- Шапка профиля -->
+  <header class="profile__header">
+    <img [src]="userAvatar()" [alt]="userName()" class="profile__avatar" />
+    <div class="profile__info">
+      <h1 class="profile__name">{{ userName() }}</h1>
+      <p class="profile__email">{{ userEmail() }}</p>
+      @if (userRole()) {
+        <span class="profile__role" [class]="'profile__role--' + userRole()">
+              {{ roleLabel() }}
+            </span>
+      }
+    </div>
+  </header>
+
+  <!-- ===== СЕКЦИЯ ОБУЧЕНИЯ (для всех ролей) ===== -->
+  <section class="profile__section">
+    <div class="profile__section-header">
+      <h2 class="profile__section-title">📚 Моё обучение</h2>
+      <span class="profile__count">
+            {{ myCourses().length }} {{ myCourses().length | plural: ['курс', 'курса', 'курсов'] }}
+          </span>
+    </div>
+
+    @if (isLoading()) {
+      <div class="profile__loading">Загрузка...</div>
+    } @else if (myCourses().length === 0) {
+      <div class="profile__empty">
+        <div class="profile__empty-icon">📚</div>
+        <h3>Вы пока не записаны ни на один курс</h3>
+        <p>Даже преподаватели и администраторы учатся новому! Изучите наш каталог.</p>
+        <a routerLink="/courses" class="btn btn--primary">Перейти в каталог</a>
+      </div>
+    } @else {
+      <!-- Статистика обучения -->
+      <div class="stats-grid">
+        <div class="stat-card stat-card--blue">
+          <div class="stat-card__icon">📖</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ myCourses().length }}</div>
+            <div class="stat-card__label">Активных курсов</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--green">
+          <div class="stat-card__icon">✅</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ completedCoursesCount() }}</div>
+            <div class="stat-card__label">Завершено</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--purple">
+          <div class="stat-card__icon">⏱️</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ totalProgress() }}%</div>
+            <div class="stat-card__label">Средний прогресс</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Список курсов -->
+      <div class="profile__courses-grid">
+        @for (item of myCourses(); track item.enrollment.id) {
+          <div class="course-enrollment-card">
+            <div class="course-enrollment-card__image">
+              <img [src]="item.course.thumbnail" [alt]="item.course.title" />
+              @if (item.enrollment.percentage === 100) {
+                <span class="course-enrollment-card__badge course-enrollment-card__badge--complete">✅ Пройден</span>
+              } @else if (item.enrollment.percentage > 0) {
+                <span class="course-enrollment-card__badge course-enrollment-card__badge--progress">В процессе</span>
+              } @else {
+                <span class="course-enrollment-card__badge course-enrollment-card__badge--new">Новый</span>
+              }
+            </div>
+            <div class="course-enrollment-card__body">
+              <h3 class="course-enrollment-card__title">{{ item.course.title }}</h3>
+              <p class="course-enrollment-card__instructor">{{ item.course.instructor.name }}</p>
+              <div class="course-enrollment-card__progress">
+                <app-progress-bar [percentage]="item.enrollment.percentage" [label]="progressLabel(item.enrollment)" />
+              </div>
+              <div class="course-enrollment-card__actions">
+                <a [routerLink]="learnLink(item)" class="btn btn--primary btn--full">
+                  {{ item.enrollment.percentage === 0 ? 'Начать обучение' : 'Продолжить' }}
+                </a>
+                <button class="btn btn--ghost btn--full" (click)="unenroll(item.course.id)">Отписаться</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- ===== СЕКЦИЯ ПРЕПОДАВАТЕЛЯ (только для instructor) ===== -->
+  @if (userRole() === 'instructor') {
+    <section class="profile__section">
+      <div class="profile__section-header">
+        <h2 class="profile__section-title">👨‍🏫 Мои курсы как преподаватель</h2>
+        <a routerLink="/instructor/courses/new" class="btn btn--primary">➕ Создать курс</a>
+      </div>
+
+      <!-- Статистика преподавателя -->
+      <div class="stats-grid">
+        <div class="stat-card stat-card--blue">
+          <div class="stat-card__icon">📚</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ instructorCourses().length }}</div>
+            <div class="stat-card__label">Всего курсов</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--green">
+          <div class="stat-card__icon">✅</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ publishedCoursesCount() }}</div>
+            <div class="stat-card__label">Опубликовано</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--yellow">
+          <div class="stat-card__icon">👥</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ totalStudents() }}</div>
+            <div class="stat-card__label">Студентов</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--pink">
+          <div class="stat-card__icon">⭐</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ averageRating() }}</div>
+            <div class="stat-card__label">Средний рейтинг</div>
+          </div>
+        </div>
+      </div>
+
+      @if (instructorCourses().length === 0) {
+        <div class="profile__empty">
+          <div class="profile__empty-icon">📚</div>
+          <h3>У вас пока нет авторских курсов</h3>
+          <p>Создайте свой первый курс и начните делиться знаниями!</p>
+          <a routerLink="/instructor/courses/new" class="btn btn--primary">Создать курс</a>
+        </div>
+      } @else {
+        <div class="instructor-courses-list">
+          @for (course of instructorCourses(); track course.id) {
+            <div class="instructor-course-card">
+              <img [src]="course.thumbnail" [alt]="course.title" class="instructor-course-card__image" />
+              <div class="instructor-course-card__body">
+                <h4 class="instructor-course-card__title">{{ course.title }}</h4>
+                <div class="instructor-course-card__meta">
+                      <span class="status-badge" [class]="'status-badge--' + course.status">
+                        {{ statusLabel(course.status) }}
+                      </span>
+                  <span>👥 {{ course.studentsCount }} студентов</span>
+                  <span>⭐ {{ course.rating.toFixed(1) }}</span>
+                  <span>💰 {{ course.price | price: course.currency }}</span>
+                </div>
+              </div>
+              <div class="instructor-course-card__actions">
+                <a [routerLink]="['/instructor/courses', course.id, 'edit']" class="btn btn--secondary btn--sm">✏️ Редактировать</a>
+                <a [routerLink]="['/instructor/courses', course.id, 'curriculum']" class="btn btn--secondary btn--sm">📚 Программа</a>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <!-- ===== СЕКЦИЯ АДМИНА (только для admin) ===== -->
+  @if (userRole() === 'admin') {
+    <section class="profile__section">
+      <div class="profile__section-header">
+        <h2 class="profile__section-title">⚙️ Управление платформой</h2>
+      </div>
+
+      <!-- Статистика платформы -->
+      <div class="stats-grid">
+        <div class="stat-card stat-card--blue">
+          <div class="stat-card__icon">👥</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ totalUsers() }}</div>
+            <div class="stat-card__label">Пользователей</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--green">
+          <div class="stat-card__icon">📚</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ totalCourses() }}</div>
+            <div class="stat-card__label">Курсов</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--purple">
+          <div class="stat-card__icon">🎓</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ totalEnrollments() }}</div>
+            <div class="stat-card__label">Записей</div>
+          </div>
+        </div>
+        <div class="stat-card stat-card--orange">
+          <div class="stat-card__icon">💰</div>
+          <div class="stat-card__info">
+            <div class="stat-card__value">{{ totalRevenue() | price: 'RUB' }}</div>
+            <div class="stat-card__label">Общий доход</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Быстрые действия -->
+      <h3 class="profile__subsection-title">Быстрые действия</h3>
+      <div class="quick-actions">
+        <a routerLink="/admin/users" class="action-card">
+          <div class="action-card__icon">👥</div>
+          <div class="action-card__title">Управление пользователями</div>
+          <div class="action-card__description">Просмотр, изменение ролей и удаление</div>
+        </a>
+        <a routerLink="/admin/courses" class="action-card">
+          <div class="action-card__icon">📚</div>
+          <div class="action-card__title">Управление курсами</div>
+          <div class="action-card__description">Просмотр и модерация всех курсов</div>
+        </a>
+        <a routerLink="/admin/dashboard" class="action-card">
+          <div class="action-card__icon">📊</div>
+          <div class="action-card__title">Полная статистика</div>
+          <div class="action-card__description">Детальная аналитика платформы</div>
+        </a>
+      </div>
+    </section>
+  }
+</div>

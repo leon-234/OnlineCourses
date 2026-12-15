@@ -1,0 +1,111 @@
+<div class="admin-dashboard">
+  <header class="admin-dashboard__header">
+    <h1 class="admin-dashboard__title">Дашборд</h1>
+    <p class="admin-dashboard__subtitle">
+      Общая статистика платформы
+    </p>
+  </header>
+
+  <!-- Статистика -->
+  <div class="stats-grid">
+    <div class="stat-card stat-card--blue">
+      <div class="stat-card__icon">👥</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ totalUsers() }}</div>
+        <div class="stat-card__label">Пользователей</div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--green">
+      <div class="stat-card__icon">📚</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ totalCourses() }}</div>
+        <div class="stat-card__label">Курсов</div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--purple">
+      <div class="stat-card__icon">🎓</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ totalStudents() }}</div>
+        <div class="stat-card__label">Студентов</div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--yellow">
+      <div class="stat-card__icon">👨‍🏫</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ totalInstructors() }}</div>
+        <div class="stat-card__label">Преподавателей</div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--pink">
+      <div class="stat-card__icon">✅</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ publishedCourses() }}</div>
+        <div class="stat-card__label">Опубликовано</div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-card--orange">
+      <div class="stat-card__icon">💰</div>
+      <div class="stat-card__info">
+        <div class="stat-card__value">{{ totalRevenue() | price: 'RUB' }}</div>
+        <div class="stat-card__label">Общий доход</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Быстрые действия -->
+  <section class="quick-actions">
+    <h2 class="section-title">Быстрые действия</h2>
+    <div class="actions-grid">
+      <a routerLink="/admin/users" class="action-card">
+        <div class="action-card__icon">👥</div>
+        <div class="action-card__title">Управление пользователями</div>
+        <div class="action-card__description">
+          Просмотр, изменение ролей и удаление
+        </div>
+      </a>
+      <a routerLink="/admin/courses" class="action-card">
+        <div class="action-card__icon">📚</div>
+        <div class="action-card__title">Управление курсами</div>
+        <div class="action-card__description">
+          Просмотр и модерация всех курсов
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Последние действия -->
+  <section class="recent-section">
+    <h2 class="section-title">Последние курсы</h2>
+    <div class="recent-list">
+      @for (course of recentCourses(); track course.id) {
+        <div class="recent-item">
+          <img [src]="course.thumbnail" [alt]="course.title" class="recent-item__image" />
+          <div class="recent-item__info">
+            <div class="recent-item__title">{{ course.title }}</div>
+            <div class="recent-item__meta">
+              <span>{{ course.instructor.name }}</span>
+              <span>·</span>
+              <span>{{ course.studentsCount }} студентов</span>
+              <span>·</span>
+              <span>{{ course.price | price: course.currency }}</span>
+            </div>
+          </div>
+          <span
+            class="recent-item__status"
+            [class.recent-item__status--published]="course.status === 'published'"
+            [class.recent-item__status--draft]="course.status === 'draft'"
+          >
+                {{ course.status === 'published' ? 'Опубликован' : 'Черновик' }}
+              </span>
+        </div>
+      } @empty {
+        <div class="recent-empty">Курсов пока нет</div>
+      }
+    </div>
+  </section>
+</div>

@@ -1,0 +1,178 @@
+@if (isLoading()) {
+  <div class="state">Загрузка курса...</div>
+} @else if (!course()) {
+  <div class="state">
+    <p class="state__title">😕 Курс недоступен</p>
+    <p class="state__subtitle">
+      Этот курс находится в черновике, архиве или был удалён.
+    </p>
+    <a routerLink="/courses" class="state__link">← Вернуться в каталог</a>
+  </div>
+} @else {
+  @let c = course()!;
+
+  <div class="detail">
+    <!-- HERO -->
+    <section class="hero">
+      <nav class="hero__breadcrumbs">
+        <a routerLink="/">Главная</a> /
+        <a routerLink="/courses">Курсы</a> /
+        <span>{{ c.category.name }}</span>
+      </nav>
+
+      <div class="hero__badges">
+            <span
+              class="hero__level"
+              [style.background]="c.level | level: 'color'"
+            >
+              {{ c.level | level }}
+            </span>
+        <span class="hero__category">
+              {{ c.category.icon }} {{ c.category.name }}
+            </span>
+      </div>
+
+      <h1 class="hero__title">{{ c.title }}</h1>
+      <p class="hero__subtitle">{{ c.shortDescription ?? '' }}</p>
+
+      <div class="hero__stats">
+            <span class="hero__rating">
+              <span class="hero__stars">{{ c.rating | rating }}</span>
+              <strong>{{ c.rating.toFixed(1) }}</strong>
+              ({{ c.reviewsCount }}
+              {{ c.reviewsCount | plural: ['отзыв', 'отзыва', 'отзывов'] }})
+            </span>
+        <span>👥 {{ c.studentsCount }} студентов</span>
+        <span>⏱ {{ c.duration | duration }}</span>
+        <span>
+              📚 {{ c.lessonsCount }}
+          {{ c.lessonsCount | plural: ['урок', 'урока', 'уроков'] }}
+            </span>
+      </div>
+
+      <div class="hero__instructor">
+        <img
+          [src]="c.instructor.avatar"
+          [alt]="c.instructor.name"
+          class="hero__avatar"
+        />
+        <div>
+          <div class="hero__instructor-name">{{ c.instructor.name }}</div>
+          <div class="hero__instructor-role">Преподаватель курса</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="detail__layout">
+      <!-- ОСНОВНОЙ КОНТЕНТ -->
+      <div class="detail__main">
+        <section class="block">
+          <h2 class="block__title">О курсе</h2>
+          <p class="block__text">{{ c.description }}</p>
+
+          @if (c.tags.length > 0) {
+            <div class="tags">
+              @for (tag of c.tags; track tag) {
+                <span class="tags__item">#{{ tag }}</span>
+              }
+            </div>
+          }
+        </section>
+
+        <section class="block">
+          <app-course-curriculum
+            [modules]="modules()"
+            [lessonsByModule]="lessonsByModule()"
+            [isEnrolled]="isEnrolled()"
+          />
+        </section>
+
+        <section class="block">
+          <h2 class="block__title">Преподаватель</h2>
+          <div class="instructor">
+            <img
+              [src]="c.instructor.avatar"
+              [alt]="c.instructor.name"
+              class="instructor__avatar"
+            />
+            <div>
+              <div class="instructor__name">{{ c.instructor.name }}</div>
+              <p class="instructor__bio">
+                {{ c.instructor.bio ?? 'Описание профиля скоро появится.' }}
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- САЙДБАР -->
+      <aside class="sidebar">
+        <div class="sidebar__card">
+          <img
+            [src]="c.thumbnail"
+            [alt]="c.title"
+            class="sidebar__image"
+          />
+
+          <div class="sidebar__body">
+            <div class="sidebar__price">
+              {{ c.price | price: c.currency }}
+            </div>
+
+            @if (isEnrolled()) {
+              <div class="sidebar__enrolled">✅ Вы записаны на курс</div>
+              <button class="btn btn--primary" (click)="goToLearning()">
+                Открыть в профиле
+              </button>
+              <button
+                class="btn btn--ghost"
+                [disabled]="isProcessing()"
+                (click)="onUnenroll()"
+              >
+                Отменить запись
+              </button>
+            } @else {
+              <button
+                class="btn btn--primary"
+                [disabled]="isProcessing()"
+                (click)="onEnroll()"
+              >
+                {{ isProcessing() ? 'Обработка...' : 'Записаться на курс' }}
+              </button>
+              @if (!isAuthenticated()) {
+                <p class="sidebar__hint">
+                  Для записи нужно
+                  <a [routerLink]="['/auth']" [queryParams]="{ returnUrl: '/courses/' + c.id }">войти</a>
+                  в аккаунт
+                </p>
+              }
+            }
+
+            <ul class="sidebar__features">
+              <li>
+                <span>Длительность</span>
+                <strong>{{ c.duration | duration }}</strong>
+              </li>
+              <li>
+                <span>Уроков</span>
+                <strong>{{ c.lessonsCount }}</strong>
+              </li>
+              <li>
+                <span>Уровень</span>
+                <strong>{{ c.level | level }}</strong>
+              </li>
+              <li>
+                <span>Доступ</span>
+                <strong>Навсегда</strong>
+              </li>
+              <li>
+                <span>Сертификат</span>
+                <strong>Да</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+}

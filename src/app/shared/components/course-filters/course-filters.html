@@ -1,0 +1,81 @@
+<div class="filters">
+  <!-- Поиск -->
+  <div class="filters__search">
+    <span class="filters__search-icon">🔍</span>
+    <input
+      type="text"
+      class="filters__search-input"
+      placeholder="Поиск курсов по названию, описанию или тегам..."
+      [ngModel]="searchInput()"
+      (ngModelChange)="onSearchChange($event)"
+    />
+    @if (searchInput()) {
+      <button class="filters__search-clear" (click)="onSearchChange('')" aria-label="Очистить поиск">✕</button>
+    }
+  </div>
+
+  <!-- Основные фильтры -->
+  <div class="filters__row">
+    <div class="filters__group">
+      <label class="filters__label">Категория</label>
+      <select class="filters__select" [ngModel]="filter().categoryId ?? ''" (ngModelChange)="updateFilter({ categoryId: $event || undefined })">
+        <option value="">Все категории</option>
+        @for (cat of categories(); track cat.id) {
+          <option [value]="cat.id">{{ cat.icon }} {{ cat.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filters__group">
+      <label class="filters__label">Сортировка</label>
+      <select class="filters__select" [ngModel]="sortValue()" (ngModelChange)="onSortChange($event)">
+        <option value="rating-desc">По рейтингу ↓</option>
+        <option value="rating-asc">По рейтингу ↑</option>
+        <option value="price-asc">Сначала дешёвые</option>
+        <option value="price-desc">Сначала дорогие</option>
+        <option value="date-desc">Сначала новые</option>
+        <option value="date-asc">Сначала старые</option>
+        <option value="students-desc">По популярности ↓</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Уровень -->
+  <div class="filters__group">
+    <label class="filters__label">Уровень</label>
+    <div class="filters__chips">
+      @for (lvl of levels; track lvl.value) {
+        <button
+          class="filters__chip"
+          [class.filters__chip--active]="filter().level === lvl.value"
+          [style.--chip-color]="lvl.color"
+          (click)="toggleLevel(lvl.value)"
+        >
+          {{ lvl.value | level }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Цена -->
+  <div class="filters__group">
+    <label class="filters__label">Цена, ₽</label>
+    <div class="filters__price">
+      <input type="number" class="filters__price-input" placeholder="от" min="0" [ngModel]="filter().minPrice ?? ''" (ngModelChange)="updateFilter({ minPrice: $event || undefined })" />
+      <span class="filters__price-separator">—</span>
+      <input type="number" class="filters__price-input" placeholder="до" min="0" [ngModel]="filter().maxPrice ?? ''" (ngModelChange)="updateFilter({ maxPrice: $event || undefined })" />
+    </div>
+  </div>
+
+  <!-- Активные фильтры и сброс -->
+  @if (hasActiveFilters()) {
+    <div class="filters__actions">
+      <span class="filters__count">Найдено: <strong>{{ filteredCount() }}</strong></span>
+      <button class="filters__reset" (click)="resetFilters()">✕ Сбросить фильтры</button>
+    </div>
+  } @else {
+    <div class="filters__actions">
+      <span class="filters__count">Всего курсов: <strong>{{ filteredCount() }}</strong></span>
+    </div>
+  }
+</div>

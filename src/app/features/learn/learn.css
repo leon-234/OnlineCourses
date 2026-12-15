@@ -1,0 +1,182 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #a5b4fc;
+  gap: 1rem;
+}
+
+.state__link {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.state__subtitle {
+  color: #888;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.learn {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+.learn__main {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.learn__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  background: #1a1a2e;
+  border-top: 1px solid #2a2a42;
+  margin-top: auto;
+}
+
+.learn__completed-badge {
+  padding: 0.6rem 1.25rem;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.btn {
+  padding: 0.7rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: #667eea;
+  color: white;
+}
+
+.btn--primary:not(:disabled):hover {
+  background: #5568d3;
+}
+
+.btn--secondary {
+  background: #2a2a42;
+  color: white;
+}
+
+.btn--secondary:not(:disabled):hover {
+  background: #3a3a52;
+}
+
+.btn--success {
+  background: #10b981;
+  color: white;
+}
+
+.btn--success:hover {
+  background: #059669;
+}
+
+@media (max-width: 768px) {
+  .learn {
+    flex-direction: column;
+  }
+  .learn__footer {
+    flex-wrap: wrap;
+    padding: 1rem;
+  }
+  /* Desktop */
+  .learn {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Z Fold разложенный / iPad Pro */
+  @media (max-width: 1200px) {
+    .sidebar {
+      width: 280px;
+    }
+    .content {
+      padding: 1.5rem;
+    }
+  }
+
+  /* Z Fold сложенный / iPad — сайдбар сверху */
+  @media (max-width: 960px) {
+    .learn {
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+      max-height: 40vh;
+      border-right: none;
+      border-bottom: 1px solid #2a2a42;
+    }
+    .learn__main {
+      flex: 1;
+      overflow-y: auto;
+    }
+  }
+
+  /* Маленькие телефоны */
+  @media (max-width: 768px) {
+    .sidebar {
+      max-height: 35vh;
+    }
+    .content {
+      padding: 1rem;
+    }
+    .content__title {
+      font-size: 1.25rem;
+    }
+    .content__video-wrapper {
+      border-radius: 8px;
+    }
+    .learn__footer {
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.75rem;
+    }
+    .learn__footer .btn {
+      width: 100%;
+    }
+    .learn__completed-badge {
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .content {
+      padding: 0.75rem;
+    }
+    .content__title {
+      font-size: 1.1rem;
+    }
+    .content__text {
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+    .sidebar {
+      max-height: 30vh;
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<aside class="sidebar">
+  <div class="sidebar__header">
+    <h2 class="sidebar__title">{{ courseTitle() }}</h2>
+    <div class="sidebar__progress">
+      {{ completedLessons() }} / {{ totalLessons() }} уроков
+    </div>
+  </div>
+
+  <div class="sidebar__modules">
+    @for (module of modules(); track module.id) {
+      <div class="module">
+        <div class="module__header">
+          <span class="module__number">{{ module.order }}</span>
+          <div class="module__info">
+            <div class="module__title">{{ module.title }}</div>
+            <div class="module__meta">
+              {{ lessonsFor(module.id).length }}
+              {{
+                lessonsFor(module.id).length
+                  | plural: ['урок', 'урока', 'уроков']
+              }}
+              · {{ module.duration | duration }}
+            </div>
+          </div>
+        </div>
+
+        <ul class="module__lessons">
+          @for (lesson of lessonsFor(module.id); track lesson.id) {
+            <li
+              class="lesson"
+              [class.lesson--active]="lesson.id === currentLessonId()"
+              [class.lesson--completed]="isCompleted(lesson.id)"
+            >
+              <a
+                [routerLink]="['/learn', courseId(), lesson.id]"
+                class="lesson__link"
+              >
+                    <span class="lesson__icon">
+                      @if (isCompleted(lesson.id)) {
+                        ✅
+                      } @else {
+                        {{ lessonIcon(lesson.type) }}
+                      }
+                    </span>
+                <span class="lesson__body">
+                      <span class="lesson__title">{{ lesson.title }}</span>
+                      <span class="lesson__duration">
+                        {{ lesson.duration | duration }}
+                      </span>
+                    </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</aside>

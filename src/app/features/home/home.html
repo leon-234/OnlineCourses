@@ -1,0 +1,247 @@
+<div class="home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__container">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          Освойте новые навыки с лучшими преподавателями
+        </h1>
+        <p class="hero__subtitle">
+          Более {{ totalCourses() }} курсов по программированию, дизайну,
+          data science и бизнесу. Учитесь в своём темпе, получайте
+          сертификаты и стройте карьеру мечты.
+        </p>
+        <div class="hero__actions">
+          <a routerLink="/courses" class="hero__btn hero__btn--primary">
+            Смотреть курсы
+          </a>
+          <a routerLink="/auth" class="hero__btn hero__btn--secondary">
+            Создать аккаунт
+          </a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <div class="hero__stat-value">{{ totalCourses() }}+</div>
+            <div class="hero__stat-label">Курсов</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-value">{{ totalStudents() }}+</div>
+            <div class="hero__stat-label">Студентов</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-value">{{ totalInstructors() }}+</div>
+            <div class="hero__stat-label">Преподавателей</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__image">
+        <div class="hero__image-placeholder">🎓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАТЕГОРИИ -->
+  <section class="categories">
+    <div class="section-container">
+      <h2 class="section-title">Популярные категории</h2>
+      <p class="section-subtitle">
+        Выберите направление и начните обучение уже сегодня
+      </p>
+      <div class="categories__grid">
+        @for (category of categories(); track category.id) {
+          <a routerLink="/courses" [queryParams]="{ category: category.id }" class="category-card">
+            <div class="category-card__icon">{{ category.icon }}</div>
+            <h3 class="category-card__title">{{ category.name }}</h3>
+            <p class="category-card__count">
+              {{ coursesByCategory(category.id).length }}
+              {{ coursesByCategory(category.id).length | plural: ['курс', 'курса', 'курсов'] }}
+            </p>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОПУЛЯРНЫЕ КУРСЫ -->
+  <section class="featured">
+    <div class="section-container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Популярные курсы</h2>
+          <p class="section-subtitle">
+            Самые востребованные курсы среди наших студентов
+          </p>
+        </div>
+        <a routerLink="/courses" class="section-link">
+          Смотреть все →
+        </a>
+      </div>
+      <div class="featured__grid">
+        @for (course of featuredCourses(); track course.id) {
+          <app-course-card [course]="course" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ЭТО РАБОТАЕТ -->
+  <section class="how-it-works">
+    <div class="section-container">
+      <h2 class="section-title">Как это работает</h2>
+      <p class="section-subtitle">
+        Три простых шага к новым знаниям и карьере
+      </p>
+      <div class="steps">
+        <div class="step">
+          <div class="step__number">1</div>
+          <div class="step__icon">🔍</div>
+          <h3 class="step__title">Выберите курс</h3>
+          <p class="step__description">
+            Изучите каталог и найдите курс, который соответствует вашим целям и уровню подготовки
+          </p>
+        </div>
+        <div class="step">
+          <div class="step__number">2</div>
+          <div class="step__icon">📚</div>
+          <h3 class="step__title">Учитесь в своём темпе</h3>
+          <p class="step__description">
+            Смотрите видеоуроки, читайте материалы, выполняйте задания и проходите тесты
+          </p>
+        </div>
+        <div class="step">
+          <div class="step__number">3</div>
+          <div class="step__icon">🎓</div>
+          <h3 class="step__title">Получите сертификат</h3>
+          <p class="step__description">
+            Завершите курс и получите сертификат, который подтвердит ваши новые навыки
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section class="benefits">
+    <div class="section-container">
+      <h2 class="section-title">Почему выбирают нас</h2>
+      <p class="section-subtitle">
+        Мы создали платформу, которая помогает достичь ваших целей
+      </p>
+      <div class="benefits__grid">
+        <div class="benefit">
+          <div class="benefit__icon">👨‍🏫</div>
+          <h3 class="benefit__title">Экспертные преподаватели</h3>
+          <p class="benefit__description">
+            Все наши преподаватели — практикующие специалисты с многолетним опытом в своей области
+          </p>
+        </div>
+        <div class="benefit">
+          <div class="benefit__icon">⏱️</div>
+          <h3 class="benefit__title">Гибкий график</h3>
+          <p class="benefit__description">
+            Учитесь когда угодно и где угодно. Доступ к материалам 24/7 с любого устройства
+          </p>
+        </div>
+        <div class="benefit">
+          <div class="benefit__icon">💼</div>
+          <h3 class="benefit__title">Практические навыки</h3>
+          <p class="benefit__description">
+            Реальные проекты и задания, которые помогут построить портфолио и получить работу
+          </p>
+        </div>
+        <div class="benefit">
+          <div class="benefit__icon">🏆</div>
+          <h3 class="benefit__title">Сертификаты</h3>
+          <p class="benefit__description">
+            Получите официальный сертификат по завершении курса для подтверждения ваших навыков
+          </p>
+        </div>
+        <div class="benefit">
+          <div class="benefit__icon">💬</div>
+          <h3 class="benefit__title">Поддержка сообщества</h3>
+          <p class="benefit__description">
+            Присоединяйтесь к сообществу студентов и преподавателей, задавайте вопросы и делитесь опытом
+          </p>
+        </div>
+        <div class="benefit">
+          <div class="benefit__icon">💰</div>
+          <h3 class="benefit__title">Доступные цены</h3>
+          <p class="benefit__description">
+            Качественное образование по доступным ценам. Есть бесплатные курсы для начала
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="testimonials">
+    <div class="section-container">
+      <h2 class="section-title">Отзывы студентов</h2>
+      <p class="section-subtitle">
+        Узнайте, что говорят наши студенты о платформе
+      </p>
+      <div class="testimonials__grid">
+        <div class="testimonial">
+          <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial__text">
+            «Благодаря курсу по Angular я получил работу frontend-разработчиком через 3 месяца после завершения. Отличная структура и поддержка преподавателя!»
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">👨‍💻</div>
+            <div>
+              <div class="testimonial__name">Алексей Смирнов</div>
+              <div class="testimonial__role">Frontend Developer</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial__text">
+            «Курс по Python для Data Science превзошёл все ожидания. Теперь я работаю аналитиком данных и применяю полученные знания каждый день.»
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">👩‍💼</div>
+            <div>
+              <div class="testimonial__name">Мария Иванова</div>
+              <div class="testimonial__role">Data Analyst</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial__text">
+            «Удобная платформа, качественные материалы. Особенно понравилась возможность учиться в своём темпе и возвращаться к урокам.»
+          </p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">👨‍🎓</div>
+            <div>
+              <div class="testimonial__name">Дмитрий Козлов</div>
+              <div class="testimonial__role">Студент</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="section-container">
+      <div class="cta__content">
+        <h2 class="cta__title">Готовы начать обучение?</h2>
+        <p class="cta__text">
+          Присоединяйтесь к тысячам студентов, которые уже изменили свою карьеру с нашей помощью
+        </p>
+        <div class="cta__actions">
+          <a routerLink="/courses" class="cta__btn cta__btn--primary">
+            Начать обучение
+          </a>
+          <a routerLink="/auth" class="cta__btn cta__btn--secondary">
+            Создать аккаунт бесплатно
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

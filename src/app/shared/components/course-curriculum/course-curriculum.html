@@ -1,0 +1,91 @@
+<section class="curriculum">
+  <header class="curriculum__header">
+    <h2 class="curriculum__title">Программа курса</h2>
+    @if (modules().length > 0) {
+      <span class="curriculum__summary">
+            {{ modules().length }}
+        {{ modules().length | plural: ['модуль', 'модуля', 'модулей'] }} ·
+        {{ totalLessons() }}
+        {{ totalLessons() | plural: ['урок', 'урока', 'уроков'] }} ·
+        {{ totalDuration() | duration }}
+          </span>
+    }
+  </header>
+
+  @if (modules().length === 0) {
+    <p class="curriculum__empty">
+      Программа курса пока не опубликована преподавателем.
+    </p>
+  } @else {
+    <div class="curriculum__modules">
+      @for (module of modules(); track module.id) {
+        <div class="module">
+          <button
+            class="module__header"
+            [class.module__header--open]="isExpanded(module.id)"
+            (click)="toggle(module.id)"
+            [attr.aria-expanded]="isExpanded(module.id)"
+          >
+                <span class="module__chevron">
+                  {{ isExpanded(module.id) ? '▾' : '▸' }}
+                </span>
+            <span class="module__info">
+                  <span class="module__title">
+                    {{ module.order }}. {{ module.title }}
+                  </span>
+              @if (module.description) {
+                <span class="module__description">
+                      {{ module.description }}
+                    </span>
+              }
+                </span>
+            <span class="module__meta">
+                  {{ lessonsFor(module.id).length }}
+              {{
+                lessonsFor(module.id).length
+                  | plural: ['урок', 'урока', 'уроков']
+              }}
+              · {{ module.duration | duration }}
+                </span>
+          </button>
+
+          @if (isExpanded(module.id)) {
+            <ul class="module__lessons">
+              @for (lesson of lessonsFor(module.id); track lesson.id) {
+                <li class="lesson">
+                      <span class="lesson__icon">
+                        {{ lessonIcon(lesson.type) }}
+                      </span>
+                  <span class="lesson__body">
+                        <span class="lesson__title">{{ lesson.title }}</span>
+                    @if (lesson.description) {
+                      <span class="lesson__description">
+                            {{ lesson.description }}
+                          </span>
+                    }
+                      </span>
+
+                  @if (lesson.isFree) {
+                    <span class="lesson__badge lesson__badge--free">
+                          Бесплатно
+                        </span>
+                  } @else if (!isEnrolled()) {
+                    <span class="lesson__badge lesson__badge--locked">
+                          🔒
+                        </span>
+                  }
+
+                  <span class="lesson__duration">
+                        {{ lesson.duration | duration }}
+                      </span>
+                </li>
+              } @empty {
+                <li class="lesson lesson--empty">Уроки скоро появятся</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

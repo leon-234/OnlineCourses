@@ -1,0 +1,37 @@
+.learn-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #0f0f1a;
+}
+
+.learn-layout__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: #1a1a2e;
+  color: white;
+  border-bottom: 1px solid #2a2a42;
+}
+
+.learn-layout__back {
+  color: #a5b4fc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.learn-layout__back:hover {
+  color: white;
+}
+
+.learn-layout__brand {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.learn-layout__content {
+  flex: 1;
+  overflow: hidden;
+}

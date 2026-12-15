@@ -1,0 +1,63 @@
+<div class="admin-courses">
+  <header class="admin-courses__header">
+    <div>
+      <h1 class="admin-courses__title">Все курсы</h1>
+      <p class="admin-courses__subtitle">
+        Модерация и управление курсами платформы
+      </p>
+    </div>
+    <div class="admin-courses__filters">
+      <select class="filter-select" [value]="statusFilter()" (change)="onStatusFilterChange($event)">
+        <option value="">Все статусы</option>
+        <option value="published">Опубликованные</option>
+        <option value="draft">Черновики</option>
+        <option value="archived">В архиве</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="courses-list">
+    @for (course of filteredCourses(); track course.id) {
+      <div class="course-card">
+        <img [src]="course.thumbnail" [alt]="course.title" class="course-card__image" />
+        <div class="course-card__body">
+          <div class="course-card__header">
+            <h3 class="course-card__title">{{ course.title }}</h3>
+            <select
+              class="status-select"
+              [value]="course.status"
+              (change)="onStatusChange(course, $event)"
+            >
+              <option value="draft">Черновик</option>
+              <option value="published">Опубликован</option>
+              <option value="archived">В архиве</option>
+            </select>
+          </div>
+          <p class="course-card__instructor">
+            {{ course.instructor.name }}
+          </p>
+          <div class="course-card__meta">
+            <span>📚 {{ course.lessonsCount }} уроков</span>
+            <span>👥 {{ course.studentsCount }} студентов</span>
+            <span>⭐ {{ course.rating.toFixed(1) }}</span>
+            <span>💰 {{ course.price | price: course.currency }}</span>
+          </div>
+          <div class="course-card__actions">
+            <a [routerLink]="['/courses', course.id]" class="btn btn--secondary btn--sm">
+              👁️ Просмотр
+            </a>
+            <button class="btn btn--danger btn--sm" (click)="deleteCourse(course)">
+              🗑️ Удалить
+            </button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <div class="empty-state__icon">📚</div>
+        <h3>Курсы не найдены</h3>
+        <p>Попробуйте изменить фильтр</p>
+      </div>
+    }
+  </div>
+</div>

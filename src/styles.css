@@ -1,0 +1,41 @@
+/* ===== Глобальная адаптивность ===== */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Плавный скролл */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Запрет горизонтального скролла */
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Адаптивные изображения по умолчанию */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Убираем 300ms задержку на мобильных */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Предотвращаем zoom на input при фокусе на iOS */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ===== Breakpoints ===== */
+/* Z Fold 6 сложенный: 748px */
+/* iPhone SE: 375px */
+/* iPad: 768px */
+/* iPad Pro: 1024px */
+/* Desktop: 1440px+ */

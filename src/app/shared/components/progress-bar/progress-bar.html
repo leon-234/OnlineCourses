@@ -1,0 +1,15 @@
+<div class="progress-bar">
+  <div class="progress-bar__header">
+    @if (label()) {
+      <span class="progress-bar__label">{{ label() }}</span>
+    }
+    <span class="progress-bar__value">{{ percentage() }}%</span>
+  </div>
+  <div class="progress-bar__track">
+    <div
+      class="progress-bar__fill"
+      [style.width.%]="percentage()"
+      [class.progress-bar__fill--complete]="percentage() === 100"
+    ></div>
+  </div>
+</div>

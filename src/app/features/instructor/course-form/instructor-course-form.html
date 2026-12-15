@@ -1,0 +1,154 @@
+<div class="course-form">
+  <header class="course-form__header">
+    <a routerLink="/instructor/dashboard" class="course-form__back">← Назад к курсам</a>
+    <h1 class="course-form__title">{{ isEditMode() ? 'Редактирование курса' : 'Создание нового курса' }}</h1>
+  </header>
+
+  @if (isLoading()) {
+    <div class="course-form__loading">Загрузка...</div>
+  } @else if (isEditMode() && !course()) {
+    <div class="course-form__error">Курс не найден</div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="course-form__body">
+      <section class="form-section">
+        <h2 class="form-section__title">Основная информация</h2>
+        <div class="form-group">
+          <label class="form-label">Название курса *</label>
+          <input type="text" formControlName="title" class="form-input" placeholder="Например: Angular с нуля до продвинутого" />
+          @if (form.get('title')?.touched && form.get('title')?.invalid) {
+            <div class="form-error">Название обязательно (мин. 5 символов)</div>
+          }
+        </div>
+        <div class="form-group">
+          <label class="form-label">Краткое описание *</label>
+          <input type="text" formControlName="shortDescription" class="form-input" placeholder="Одно предложение, описывающее курс" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Полное описание *</label>
+          <textarea formControlName="description" class="form-input form-input--textarea" rows="5" placeholder="Подробное описание курса..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">URL превью</label>
+          <input type="url" formControlName="thumbnail" class="form-input" placeholder="https://..." />
+          @if (form.get('thumbnail')?.value) {
+            <img [src]="form.get('thumbnail')?.value" alt="Превью" class="form-preview" />
+          }
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2 class="form-section__title">Параметры курса</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Уровень *</label>
+            <select formControlName="level" class="form-input">
+              <option value="beginner">Начальный</option>
+              <option value="intermediate">Средний</option>
+              <option value="advanced">Продвинутый</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Статус *</label>
+            <select formControlName="status" class="form-input">
+              <option value="draft">Черновик</option>
+              <option value="published">Опубликован</option>
+              <option value="archived">В архиве</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Цена (₽) *</label>
+            <input type="number" formControlName="price" class="form-input" min="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Длительность (мин) *</label>
+            <input type="number" formControlName="duration" class="form-input" min="1" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Количество уроков *</label>
+            <input type="number" formControlName="lessonsCount" class="form-input" min="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Категория *</label>
+            <div class="category-select">
+              <select formControlName="categoryId" class="form-input">
+                <option value="">— Выберите категорию —</option>
+                @for (cat of categories(); track cat.id) {
+                  <option [value]="cat.id">{{ cat.icon }} {{ cat.name }}</option>
+                }
+              </select>
+              <button type="button" class="btn btn--small btn--secondary" (click)="openCategoryModal()">
+                ➕ Новая
+              </button>
+            </div>
+            @if (form.get('categoryId')?.touched && form.get('categoryId')?.invalid) {
+              <div class="form-error">Выберите категорию</div>
+            }
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Теги (через запятую)</label>
+          <input type="text" formControlName="tags" class="form-input" placeholder="angular, typescript, frontend" />
+        </div>
+      </section>
+
+      <div class="form-actions">
+        @if (isEditMode()) {
+          <a [routerLink]="['/instructor/courses', courseId(), 'curriculum']" class="btn btn--secondary">📚 Управление программой</a>
+        }
+        <a routerLink="/instructor/dashboard" class="btn btn--ghost">Отмена</a>
+        <button type="submit" class="btn btn--primary" [disabled]="form.invalid || isSaving()">
+          {{ isSaving() ? 'Сохранение...' : (isEditMode() ? 'Сохранить изменения' : 'Создать курс') }}
+        </button>
+      </div>
+    </form>
+  }
+
+  <!-- Модальное окно создания категории -->
+  @if (isCategoryModalOpen()) {
+    <div class="modal-overlay" (click)="closeCategoryModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal__header">
+          <h2>Новая категория</h2>
+          <button class="modal__close" (click)="closeCategoryModal()">✕</button>
+        </div>
+        <form [formGroup]="categoryForm" (ngSubmit)="onCreateCategory()" class="modal__body">
+          <div class="form-group">
+            <label class="form-label">Название категории *</label>
+            <input type="text" formControlName="name" class="form-input" placeholder="Например: Искусственный интеллект" />
+            @if (categoryForm.get('name')?.touched && categoryForm.get('name')?.invalid) {
+              <div class="form-error">Название обязательно</div>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label">Slug (латиницей) *</label>
+            <input type="text" formControlName="slug" class="form-input" placeholder="ai" />
+            @if (categoryForm.get('slug')?.touched && categoryForm.get('slug')?.invalid) {
+              <div class="form-error">Slug обязателен (только латиница и дефис)</div>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label">Иконка (эмодзи)</label>
+            <input type="text" formControlName="icon" class="form-input" placeholder="🤖" maxlength="2" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Описание</label>
+            <textarea formControlName="description" class="form-input form-input--textarea" rows="2" placeholder="Краткое описание категории"></textarea>
+          </div>
+          @if (categoryError()) {
+            <div class="form-error" style="margin-bottom: 1rem;">{{ categoryError() }}</div>
+          }
+          <div class="modal__footer">
+            <button type="button" class="btn btn--ghost" (click)="closeCategoryModal()">Отмена</button>
+            <button type="submit" class="btn btn--primary" [disabled]="categoryForm.invalid || isCategorySaving()">
+              {{ isCategorySaving() ? 'Создание...' : 'Создать' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

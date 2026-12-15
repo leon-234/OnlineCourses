@@ -1,0 +1,61 @@
+<article class="course-card" [routerLink]="['/courses', course().id]">
+  <div class="course-card__thumbnail">
+    <img [src]="course().thumbnail" [alt]="course().title" />
+    <span
+      class="course-card__level"
+      [style.background]="course().level | level: 'color'"
+    >
+          {{ course().level | level }}
+        </span>
+    <span class="course-card__category">
+          {{ course().category.icon }} {{ course().category.name }}
+        </span>
+  </div>
+
+  <div class="course-card__body">
+    <h3 class="course-card__title">{{ course().title }}</h3>
+    <p class="course-card__description">
+      {{ course().shortDescription ?? course().description }}
+    </p>
+
+    @if (showInstructor()) {
+      <div class="course-card__instructor">
+        <img
+          [src]="course().instructor.avatar"
+          [alt]="course().instructor.name"
+          class="course-card__instructor-avatar"
+        />
+        <span>{{ course().instructor.name }}</span>
+      </div>
+    }
+
+    <div class="course-card__meta">
+          <span class="course-card__meta-item" title="Длительность">
+            ⏱ {{ course().duration | duration }}
+          </span>
+      <span class="course-card__meta-item" title="Уроков">
+            📚 {{ course().lessonsCount }}
+          </span>
+      <span class="course-card__meta-item" title="Студентов">
+            👥 {{ course().studentsCount }}
+          </span>
+    </div>
+
+    <div class="course-card__footer">
+      <div class="course-card__rating" [title]="'Рейтинг: ' + course().rating">
+            <span class="course-card__stars">
+              {{ course().rating | rating }}
+            </span>
+        <span class="course-card__rating-value">
+              {{ course().rating.toFixed(1) }}
+            </span>
+        <span class="course-card__reviews">
+              ({{ course().reviewsCount }})
+            </span>
+      </div>
+      <div class="course-card__price">
+        {{ course().price | price: course().currency }}
+      </div>
+    </div>
+  </div>
+</article>

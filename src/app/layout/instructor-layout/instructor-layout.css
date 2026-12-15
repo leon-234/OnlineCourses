@@ -1,0 +1,97 @@
+.instructor-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.instructor-layout__sidebar {
+  width: 260px;
+  background: #1a1a2e;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  flex-shrink: 0;
+}
+
+.instructor-layout__brand {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  border-bottom: 1px solid #2a2a42;
+  margin-bottom: 1rem;
+}
+
+.instructor-layout__logo {
+  color: white;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.instructor-layout__role {
+  font-size: 0.8rem;
+  color: #a5b4fc;
+}
+
+.instructor-layout__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+  flex: 1;
+}
+
+.instructor-layout__link {
+  color: #d1d5db;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.instructor-layout__link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.instructor-layout__link.active {
+  background: #667eea;
+  color: white;
+  font-weight: 600;
+}
+
+.instructor-layout__footer {
+  padding: 1rem 1.5rem 0 1.5rem;
+  border-top: 1px solid #2a2a42;
+}
+
+.instructor-layout__logout {
+  width: 100%;
+  padding: 0.65rem;
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid #2a2a42;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.instructor-layout__logout:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+}
+
+.instructor-layout__content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .instructor-layout__sidebar {
+    width: 200px;
+  }
+}

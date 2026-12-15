@@ -1,0 +1,55 @@
+@if (isLoading()) {
+  <div class="state">Загрузка урока...</div>
+} @else if (!course() || !currentLesson()) {
+  <div class="state">
+    <p class="state__title">😕 Курс недоступен</p>
+    <p class="state__subtitle">
+      Этот курс находится в черновике и доступен только автору.
+    </p>
+    <a routerLink="/profile" class="state__link">← Вернуться к моим курсам</a>
+  </div>
+} @else {
+  <div class="learn">
+    <app-lesson-sidebar
+      [courseId]="courseId()"
+      [courseTitle]="course()!.title"
+      [modules]="modules()"
+      [lessonsByModule]="lessonsByModule()"
+      [currentLessonId]="lessonId()"
+      [completedLessonIds]="completedLessonIds()"
+    />
+
+    <div class="learn__main">
+      <app-lesson-content [lesson]="currentLesson()!" />
+
+      <div class="learn__footer">
+        <button
+          class="btn btn--secondary"
+          [disabled]="!prevLesson()"
+          (click)="goToLesson(prevLesson()!.id)"
+        >
+          ← Предыдущий
+        </button>
+
+        @if (!isCurrentCompleted()) {
+          <button
+            class="btn btn--success"
+            (click)="markCompleted()"
+          >
+            ✅ Отметить как пройденный
+          </button>
+        } @else {
+          <span class="learn__completed-badge">✅ Урок пройден</span>
+        }
+
+        <button
+          class="btn btn--primary"
+          [disabled]="!nextLesson()"
+          (click)="goToLesson(nextLesson()!.id)"
+        >
+          Следующий →
+        </button>
+      </div>
+    </div>
+  </div>
+}
