@@ -46,8 +46,8 @@
             <td>
               <select
                 class="role-select"
-                [ngModel]="user.role"
-                (ngModelChange)="onRoleChange(user.id, $event, user.role)"
+                [value]="user.role"
+                #roleSelect (change)="onRoleChange(user.id, roleSelect.value)"
                 [disabled]="user.id === currentUserId()"
               >
                 <option value="student">Студент</option>
