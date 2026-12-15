@@ -6,11 +6,15 @@ async function bootstrap() {
 
   // CORS для Angular (порт 4200)
   app.enableCors({
-    origin: 'http://localhost:4200',
+    origin: [
+      'http://localhost:4200',
+      'https://ваш-сайт.netlify.app', // замените после деплоя
+    ],
     credentials: true,
   });
 
-  await app.listen(3000);
+  const port = process.env.PORT || 3000;
+  await app.listen(port);
   console.log('🚀 NestJS running on http://localhost:3000');
 }
 bootstrap();

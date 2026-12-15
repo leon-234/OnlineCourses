@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@nestjs/cli": "^10.0.0",
-    "@types/node": "^20.0.0",
+    "@types/node": "^20.19.43",
     "concurrently": "^8.0.0",
     "json-server": "^0.17.0",
     "typescript": "^5.0.0"
